@@ -1156,11 +1156,61 @@
         <p class="sec-sub">Không cần giọng chuẩn Mỹ hay từ vựng hoa mỹ — chỉ cần nói gọn đúng luồng kỹ thuật để khách gật đầu ngay trong cuộc họp.</p>
       </div>
 
-      <div style="max-width: 760px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);">
+      <div style="position: relative; max-width: 760px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);">
         <script src="https://fast.wistia.com/player.js" async></script>
         <script src="https://fast.wistia.com/embed/ku2zdckyzc.js" async type="module"></script>
-        <style>wistia-player[media-id='ku2zdckyzc']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/ku2zdckyzc/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style>
-        <wistia-player media-id="ku2zdckyzc" aspect="1.7777777777777777"></wistia-player>
+        <style>
+          wistia-player[media-id='ku2zdckyzc']:not(:defined) {
+            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/ku2zdckyzc/swatch');
+            display: block;
+            filter: blur(5px);
+            padding-top: 56.25%;
+          }
+          .wistia-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: opacity 0.25s ease;
+          }
+          .wistia-overlay:hover .wistia-play-circle {
+            transform: scale(1.08);
+          }
+          .wistia-play-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #F97316, #EA580C);
+            color: #FFFFFF;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 5px;
+            box-shadow: 0 0 0 10px rgba(249, 115, 22, 0.28);
+            transition: transform 0.15s ease;
+          }
+          .wistia-overlay-text {
+            color: #FFFFFF;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+          }
+        </style>
+        <wistia-player id="wistiaDemoPlayer" media-id="ku2zdckyzc" aspect="1.7777777777777777"></wistia-player>
+        <div class="wistia-overlay" id="wistiaOverlay" onclick="startWistiaDemo()">
+          <div class="wistia-play-circle">▶</div>
+          <div class="wistia-overlay-text">Xem demo 5 phút</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1633,6 +1683,15 @@
       loi6t:  { price: "3.900.000đ", prefix: "LOI6T" },
       vip11:  { price: "15.000.000đ", prefix: "VIP11" }
     };
+
+    function startWistiaDemo() {
+      const overlay = document.getElementById("wistiaOverlay");
+      const player = document.getElementById("wistiaDemoPlayer");
+      if (overlay) overlay.style.display = "none";
+      if (player && typeof player.play === "function") {
+        player.play();
+      }
+    }
 
     function openResource(idx) {
       const r = resources[idx];
