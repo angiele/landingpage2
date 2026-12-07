@@ -52,39 +52,42 @@
       background-color: #FFFFFF;
       color: var(--slate-900);
       line-height: 1.65;
-      font-size: 15px;
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
+    /* Full-width responsive container */
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 20px;
     }
 
-    .container-narrow {
+    .container-md {
       width: 100%;
-      max-width: 780px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 20px;
     }
 
-    /* ================= 1. HERO (ĐÚNG CẤU TRÚC TRANG MẪU) ================= */
+    /* ================= 1. HERO SECTION (CHỮ TO, FULL WIDTH, ĐÚNG MẪU) ================= */
     .hero {
-      background: linear-gradient(180deg, #FFF4E8 0%, #FFFBF6 55%, #FFFFFF 100%);
-      padding: 52px 0 44px;
+      width: 100%;
+      background: linear-gradient(180deg, #FFF3E6 0%, #FFFBF6 58%, #FFFFFF 100%);
+      padding: 64px 0 56px;
       text-align: center;
     }
 
     .hero h1 {
-      font-size: clamp(23px, 5.4vw, 44px);
-      line-height: 1.25;
+      font-size: clamp(27px, 5.2vw, 56px);
+      line-height: 1.22;
       font-weight: 900;
       color: var(--slate-900);
-      letter-spacing: -0.5px;
-      max-width: 820px;
-      margin: 0 auto 22px;
+      letter-spacing: -0.8px;
+      max-width: 1060px;
+      margin: 0 auto 26px;
     }
 
     .hero h1 .highlight-line {
@@ -94,15 +97,15 @@
     }
 
     .hero-copy {
-      max-width: 680px;
-      margin: 0 auto 28px;
+      max-width: 820px;
+      margin: 0 auto 34px;
       color: var(--slate-700);
-      font-size: clamp(14.5px, 2vw, 16.5px);
+      font-size: clamp(16px, 2vw, 20px);
       line-height: 1.7;
     }
 
     .hero-copy p {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .hero-copy p:last-child {
@@ -119,44 +122,44 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .btn-pill-orange {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 800;
-      padding: 13px 26px;
+      padding: 15px 32px;
       border-radius: 999px;
       border: none;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25);
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.28);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-pill-orange:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.34);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(234, 88, 12, 0.36);
     }
 
     .btn-pill-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       background: #FFFFFF;
       color: var(--slate-800);
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 16px;
       font-weight: 700;
-      padding: 12px 22px;
+      padding: 14px 28px;
       border-radius: 999px;
       border: 1.5px solid var(--slate-200);
       text-decoration: none;
@@ -169,9 +172,10 @@
       background: var(--orange-50);
     }
 
-    /* ================= GENERIC SECTION ================= */
+    /* ================= GENERIC SECTIONS (FULL WIDTH) ================= */
     .section {
-      padding: 48px 0;
+      width: 100%;
+      padding: 64px 0;
     }
 
     .section-gray {
@@ -180,18 +184,25 @@
       border-bottom: 1px solid var(--slate-100);
     }
 
+    .section-warm {
+      background: linear-gradient(180deg, #FFF9F2 0%, #FFFFFF 100%);
+      border-top: 1px solid var(--orange-100);
+      border-bottom: 1px solid var(--orange-100);
+    }
+
     .sec-head {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 28px;
+      max-width: 880px;
+      margin: 0 auto 36px;
     }
 
     .sec-title {
-      font-size: clamp(21px, 3.4vw, 30px);
-      font-weight: 800;
+      font-size: clamp(25px, 3.6vw, 40px);
+      font-weight: 900;
       color: var(--slate-900);
-      line-height: 1.3;
-      margin-bottom: 10px;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
     }
 
     .sec-title span {
@@ -199,197 +210,358 @@
     }
 
     .sec-sub {
-      font-size: 14.5px;
+      font-size: clamp(15.5px, 1.8vw, 18px);
       color: var(--slate-600);
+      line-height: 1.65;
     }
 
     .sec-cta {
       text-align: center;
-      margin-top: 26px;
+      margin-top: 34px;
     }
 
-    /* ================= 2. VIDEO INTRO ================= */
-    .video-frame.yt-facade {
-      cursor: pointer;
-    }
-    .video-frame.yt-facade:hover .play-btn {
-      transform: scale(1.07);
-      transition: transform 0.15s ease;
-    }
-    .video-frame {
+    /* ================= 2. VIDEO WISTIA + 4 ĐIỂM NỔI BẬT NGAY DƯỚI VIDEO ================= */
+    .video-shell {
       position: relative;
       width: 100%;
-      max-width: 760px;
+      max-width: 960px;
       margin: 0 auto;
-      aspect-ratio: 16 / 9;
-      background: var(--slate-900);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1.5px solid var(--slate-200);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+      border: 1px solid var(--slate-200);
+    }
+
+    .wistia-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 20px;
-      color: #FFFFFF;
+      gap: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
     }
 
-    .video-frame iframe,
-    .video-frame video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .wistia-overlay:hover .wistia-play-circle {
+      transform: scale(1.08);
     }
 
-    .play-btn {
-      width: 64px;
-      height: 64px;
+    .wistia-play-circle {
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
-      background: var(--orange-500);
+      background: linear-gradient(90deg, #F97316, #EA580C);
       color: #FFFFFF;
-      font-size: 24px;
+      font-size: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-left: 4px;
-      margin-bottom: 14px;
-      box-shadow: 0 0 0 10px rgba(249, 115, 22, 0.22);
+      padding-left: 5px;
+      box-shadow: 0 0 0 12px rgba(249, 115, 22, 0.28);
+      transition: transform 0.15s ease;
     }
 
-    .video-label {
-      font-size: 15px;
-      font-weight: 700;
+    .wistia-overlay-text {
+      color: #FFFFFF;
+      font-size: clamp(14px, 2.2vw, 20px);
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .quick-proof-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 960px;
+      margin: 28px auto 0;
+    }
+
+    .proof-item {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .proof-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange-100);
+      color: var(--orange-600);
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .proof-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
       margin-bottom: 4px;
     }
 
-    .video-hint {
-      font-size: 12.5px;
-      color: var(--slate-400);
+    .proof-desc {
+      font-size: 14.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
     }
 
-    /* ================= 3. NỖI ĐAU DÂN IT ================= */
+    /* ================= 3. 6 NỖI ĐAU DÂN IT (LƯỚI 3x2 ĐÚNG MẪU) ================= */
     .pain-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 18px;
     }
 
     .pain-card {
       background: #FFFFFF;
       border: 1px solid var(--slate-200);
-      border-radius: 14px;
-      padding: 18px 20px;
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .pain-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--orange-600);
+      background: var(--orange-50);
+      border: 1px solid var(--orange-200);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .pain-title {
-      font-size: 15.5px;
+      font-size: 17.5px;
       font-weight: 800;
       color: var(--slate-900);
-      margin-bottom: 6px;
-      line-height: 1.4;
+      margin-bottom: 8px;
+      line-height: 1.38;
     }
 
     .pain-desc {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--slate-600);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .truth-note {
-      margin-top: 18px;
-      background: var(--orange-50);
-      border: 1px solid var(--orange-200);
-      border-radius: 12px;
-      padding: 15px 18px;
-      font-size: 14px;
-      color: var(--slate-800);
-      text-align: center;
-    }
-
-    .truth-note strong {
-      color: var(--orange-700);
-    }
-
-    /* ================= 4. 4 ĐỒ NGHỀ THỰC CHIẾN ================= */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .tool-card {
+    /* ================= 4. SỰ THẬT GỐC RỄ (CALLOUT BOX ĐÚNG MẪU) ================= */
+    .truth-box {
       background: #FFFFFF;
-      border: 1px solid var(--slate-200);
+      border: 2px solid var(--orange-200);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 28px rgba(249, 115, 22, 0.08);
+    }
+
+    .truth-list {
+      list-style: none;
+    }
+
+    .truth-list li {
+      font-size: 16.5px;
+      color: var(--slate-800);
+      padding-left: 30px;
+      position: relative;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .truth-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .truth-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--orange-600);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    /* ================= 5. 4 BƯỚC / 4 MÀN HÌNH THỰC CHIẾN (SHOWCASE FULL WIDTH ĐÚNG MẪU) ================= */
+    .showcase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .showcase-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .showcase-step {
+      display: inline-block;
+      background: var(--orange-600);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .showcase-title {
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .showcase-desc {
+      font-size: 15.5px;
+      color: var(--slate-600);
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .mockup-panel {
+      background: var(--slate-900);
+      color: #E2E8F0;
       border-radius: 14px;
-      padding: 18px 16px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.65;
+      border: 1px solid var(--slate-800);
     }
 
-    .tool-card:hover {
-      border-color: var(--orange-500);
-      transform: translateY(-2px);
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-800);
+      font-size: 12px;
+      color: var(--slate-400);
+      font-weight: 700;
     }
 
-    .tool-num {
+    .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #EF4444; }
+    .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #F59E0B; }
+    .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #10B981; }
+
+    .mockup-tag {
+      display: inline-block;
       font-size: 11px;
       font-weight: 800;
-      color: var(--orange-600);
-      margin-bottom: 6px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
     }
 
-    .tool-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--slate-900);
-      margin-bottom: 6px;
-      line-height: 1.35;
-    }
+    .tag-bad { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; }
+    .tag-good { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; }
+    .tag-orange { background: rgba(249, 115, 22, 0.22); color: #FDBA74; }
 
-    .tool-desc {
-      font-size: 13px;
-      color: var(--slate-600);
-      line-height: 1.5;
-    }
-
-    .tool-more {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--orange-600);
-    }
-
-    /* ================= 5. SO SÁNH 2 CỘT ĐỎ / XANH (ĐÚNG MẪU) ================= */
-    .vs-grid {
+    /* ================= 6. 4 CÔNG CỤ THỰC CHIẾN (LƯỚI 4 CỘT) ================= */
+    .tools-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
+    .tool-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 22px 20px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tool-card:hover {
+      border-color: var(--orange-500);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.1);
+    }
+
+    .tool-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--orange-600);
+      margin-bottom: 8px;
+    }
+
+    .tool-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .tool-desc {
+      font-size: 14.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .tool-more {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--orange-600);
+    }
+
+    /* ================= 7. SO SÁNH 2 CỘT ĐỎ / XANH ================= */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
     .vs-box {
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 18px;
+      padding: 28px 24px;
     }
 
     .vs-old {
       background: var(--red-50);
-      border: 1px solid var(--red-200);
+      border: 1.5px solid var(--red-200);
     }
 
     .vs-new {
       background: var(--green-50);
-      border: 1px solid var(--green-200);
+      border: 1.5px solid var(--green-200);
     }
 
     .vs-head {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 12px;
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 16px;
     }
 
     .vs-old .vs-head { color: var(--red-700); }
@@ -400,12 +572,12 @@
     }
 
     .vs-list li {
-      font-size: 14px;
-      color: var(--slate-700);
-      padding-left: 22px;
+      font-size: 15.5px;
+      color: var(--slate-800);
+      padding-left: 26px;
       position: relative;
-      margin-bottom: 9px;
-      line-height: 1.55;
+      margin-bottom: 12px;
+      line-height: 1.6;
     }
 
     .vs-list li:last-child { margin-bottom: 0; }
@@ -426,37 +598,77 @@
       font-weight: 900;
     }
 
-    /* ================= 6. GIẢNG VIÊN ================= */
-    .mentor-wrap {
+    /* ================= 8. AI PHÙ HỢP NHẤT (LƯỚI 4 CỘT ĐÚNG MẪU) ================= */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .role-card {
       background: #FFFFFF;
       border: 1px solid var(--slate-200);
       border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 22px 20px;
     }
 
-    .mentor-top {
-      display: flex;
+    .role-badge {
+      display: inline-block;
+      background: var(--slate-900);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .role-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+
+    .role-desc {
+      font-size: 14.5px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    /* ================= 9. GIẢNG VIÊN (2 CỘT ĐÚNG MẪU) ================= */
+    .mentor-wrap {
+      background: #FFFFFF;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 32px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
       align-items: center;
-      gap: 16px;
+    }
+
+    .mentor-photo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
 
     .avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
+      width: 140px;
+      height: 140px;
+      border-radius: 20px;
       background: var(--orange-100);
-      border: 2px solid var(--orange-500);
+      border: 3px solid var(--orange-500);
       color: var(--orange-600);
-      font-weight: 800;
-      font-size: 22px;
+      font-weight: 900;
+      font-size: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       overflow: hidden;
+      margin-bottom: 12px;
     }
 
     .avatar img {
@@ -466,13 +678,13 @@
     }
 
     .mentor-name {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 22px;
+      font-weight: 900;
       color: var(--slate-900);
     }
 
     .mentor-role {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--orange-600);
     }
@@ -482,12 +694,12 @@
     }
 
     .check-list li {
-      font-size: 14px;
+      font-size: 15.5px;
       color: var(--slate-700);
-      padding-left: 22px;
+      padding-left: 26px;
       position: relative;
-      margin-bottom: 8px;
-      line-height: 1.55;
+      margin-bottom: 12px;
+      line-height: 1.65;
     }
 
     .check-list li:last-child { margin-bottom: 0; }
@@ -498,78 +710,139 @@
       left: 0;
       color: var(--orange-600);
       font-weight: 900;
+      font-size: 16px;
     }
 
-    /* ================= 7. 1 KHUNG FEEDBACK DUY NHẤT ================= */
+    /* ================= 10. ĐÚNG 1 KHUNG FEEDBACK ZALO DUY NHẤT ================= */
     .fb-box {
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
       background: #FFFFFF;
       border: 2px dashed var(--orange-300);
-      border-radius: 14px;
-      padding: 28px 20px;
+      border-radius: 18px;
+      padding: 36px 24px;
       text-align: center;
     }
 
     .fb-box img {
       max-width: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       display: block;
       margin: 0 auto;
     }
 
     .fb-tag {
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--orange-600);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .fb-quote {
-      font-size: 14.5px;
+      font-size: 16px;
       font-style: italic;
       color: var(--slate-700);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .fb-note {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--slate-400);
     }
 
-    /* ================= 8. BẢNG GIÁ 3 GÓI + SO SÁNH ================= */
+    /* ================= 11. TRỌN BỘ VALUE STACK & 3 CAM KẾT TRƯỚC BẢNG GIÁ ================= */
+    .bundle-box {
+      background: #FFFFFF;
+      border: 2px solid var(--orange-200);
+      border-radius: 20px;
+      padding: 30px 26px;
+      margin-bottom: 24px;
+    }
+
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .bundle-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .bundle-item strong {
+      display: block;
+      font-size: 16px;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+
+    .bundle-item span {
+      font-size: 14.5px;
+      color: var(--slate-600);
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .trust-card {
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .trust-card strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--green-800);
+      margin-bottom: 6px;
+    }
+
+    .trust-card p {
+      font-size: 14px;
+      color: var(--slate-700);
+      line-height: 1.55;
+    }
+
+    /* ================= 12. BẢNG GIÁ 3 GÓI + SO SÁNH FULL WIDTH ================= */
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 20px;
       align-items: stretch;
     }
 
     .plan-card {
       background: #FFFFFF;
       border: 1.5px solid var(--slate-200);
-      border-radius: 16px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
       position: relative;
     }
 
     .plan-card.featured {
-      border: 2px solid var(--orange-500);
-      box-shadow: 0 14px 32px rgba(249, 115, 22, 0.14);
+      border: 2.5px solid var(--orange-500);
+      box-shadow: 0 18px 38px rgba(249, 115, 22, 0.16);
     }
 
     .plan-badge {
       display: inline-block;
       align-self: flex-start;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       background: var(--slate-100);
       color: var(--slate-700);
     }
@@ -580,52 +853,52 @@
     }
 
     .plan-name {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--slate-900);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .plan-sub {
-      font-size: 13px;
+      font-size: 14.5px;
       color: var(--slate-600);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .plan-old {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--slate-400);
       text-decoration: line-through;
     }
 
     .plan-price {
-      font-size: 32px;
+      font-size: 38px;
       font-weight: 900;
       color: var(--orange-600);
       line-height: 1.15;
-      margin: 2px 0 4px;
+      margin: 4px 0 6px;
     }
 
     .plan-val {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--green-700);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .plan-list {
       list-style: none;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       flex-grow: 1;
     }
 
     .plan-list li {
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: var(--slate-700);
-      padding-left: 20px;
+      padding-left: 22px;
       position: relative;
-      margin-bottom: 8px;
-      line-height: 1.5;
+      margin-bottom: 10px;
+      line-height: 1.55;
     }
 
     .plan-list li::before {
@@ -639,20 +912,20 @@
     .plan-guarantee {
       background: var(--green-50);
       border: 1px solid var(--green-200);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
       color: var(--green-800);
-      line-height: 1.5;
-      margin-bottom: 16px;
+      line-height: 1.55;
+      margin-bottom: 18px;
     }
 
     .plan-btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 18px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
       border: 1.5px solid var(--orange-500);
@@ -669,28 +942,27 @@
       background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
       color: #FFFFFF;
       border: none;
-      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.26);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
     }
 
-    /* Bảng so sánh 3 gói gọn */
     .table-scroll {
-      margin-top: 26px;
+      margin-top: 32px;
       overflow-x: auto;
-      border-radius: 12px;
+      border-radius: 16px;
       border: 1px solid var(--slate-200);
       background: #FFFFFF;
     }
 
     .compare-table {
       width: 100%;
-      min-width: 560px;
+      min-width: 640px;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 14.5px;
     }
 
     .compare-table th,
     .compare-table td {
-      padding: 11px 12px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--slate-200);
       text-align: left;
       vertical-align: top;
@@ -715,54 +987,55 @@
       border-bottom: none;
     }
 
-    /* ================= 9. CTA KÉP (ZALO GHI ÂM + FORM ĐĂNG KÝ) ================= */
+    /* ================= 13. CTA KÉP (ZALO GHI ÂM + FORM ĐĂNG KÝ) ================= */
     .cta-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 24px;
       align-items: start;
     }
 
     .zalo-box {
       background: #EFF6FF;
       border: 1.5px solid #93C5FD;
-      border-radius: 16px;
-      padding: 22px 20px;
+      border-radius: 20px;
+      padding: 28px 24px;
     }
 
     .zalo-tag {
       display: inline-block;
       background: var(--zalo-blue);
       color: #FFFFFF;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .zalo-title {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
       color: var(--slate-900);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       line-height: 1.35;
     }
 
     .zalo-desc {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--slate-700);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      line-height: 1.65;
     }
 
     .sample-box {
       background: #FFFFFF;
-      border: 1px dashed #60A5FA;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
+      border: 1.5px dashed #60A5FA;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
       color: var(--slate-800);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .btn-zalo {
@@ -772,12 +1045,12 @@
       background: var(--zalo-blue);
       color: #FFFFFF;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
-      padding: 13px 18px;
+      padding: 15px 20px;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 6px 16px rgba(0, 104, 255, 0.22);
+      box-shadow: 0 8px 18px rgba(0, 104, 255, 0.24);
     }
 
     .btn-zalo:hover {
@@ -786,31 +1059,31 @@
 
     .form-card {
       background: #FFFFFF;
-      border: 1px solid var(--slate-200);
-      border-radius: 16px;
-      padding: 22px 20px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 28px 24px;
     }
 
     .field-group {
-      margin-bottom: 13px;
+      margin-bottom: 15px;
     }
 
     .field-label {
       display: block;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--slate-700);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .form-input,
     .form-select {
       width: 100%;
       border: 1.5px solid var(--slate-200);
-      border-radius: 10px;
-      padding: 11px 13px;
+      border-radius: 12px;
+      padding: 13px 15px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--slate-900);
       background: var(--slate-50);
       outline: none;
@@ -825,10 +1098,10 @@
     .bank-box {
       background: var(--orange-50);
       border: 1px solid var(--orange-200);
-      border-radius: 12px;
-      padding: 14px 15px;
-      margin-top: 16px;
-      font-size: 13px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      font-size: 14px;
       color: var(--slate-700);
     }
 
@@ -837,7 +1110,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed var(--orange-200);
     }
 
@@ -851,9 +1124,9 @@
       border: 1px solid var(--orange-300);
       color: var(--orange-700);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -863,19 +1136,19 @@
       background: var(--green-50);
       border: 1px solid var(--green-200);
       color: var(--green-800);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 14px 16px;
       margin-top: 14px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
     }
 
-    /* ================= 10. FAQ ================= */
+    /* ================= 14. FAQ ================= */
     .faq-item {
       background: #FFFFFF;
       border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      margin-bottom: 12px;
       overflow: hidden;
     }
 
@@ -883,22 +1156,22 @@
       width: 100%;
       background: none;
       border: none;
-      padding: 15px 16px;
+      padding: 18px 20px;
       text-align: left;
       font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       color: var(--slate-900);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
     }
 
     .faq-icon {
       color: var(--orange-600);
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       transition: transform 0.2s ease;
       flex-shrink: 0;
@@ -910,55 +1183,56 @@
 
     .faq-body {
       display: none;
-      padding: 0 16px 15px;
-      font-size: 13.5px;
+      padding: 0 20px 18px;
+      font-size: 15px;
       color: var(--slate-600);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .faq-item.open .faq-body {
       display: block;
     }
 
-    /* ================= 11. FOOTER ================= */
+    /* ================= 15. FOOTER ================= */
     .footer {
+      width: 100%;
       background: var(--slate-900);
       color: #CBD5E1;
-      padding: 30px 18px 86px;
+      padding: 36px 20px 96px;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 14px;
     }
 
     .footer-brand {
       color: #FFFFFF;
-      font-size: 15.5px;
+      font-size: 18px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .footer-sub {
       color: var(--slate-400);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .footer-copy {
       color: var(--slate-500);
-      font-size: 11.5px;
+      font-size: 12.5px;
       border-top: 1px solid var(--slate-800);
-      padding-top: 14px;
-      max-width: 720px;
+      padding-top: 16px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
-    /* ================= FLOATING 2-BUTTON PILL (ĐÚNG MẪU GÓC DƯỚI PHẢI) ================= */
+    /* ================= FLOATING 2-BUTTON PILL ================= */
     .floating-cta {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
+      right: 18px;
+      bottom: 18px;
       z-index: 80;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .float-zalo {
@@ -968,12 +1242,12 @@
       background: #FFFFFF;
       color: var(--zalo-blue);
       border: 1.5px solid #93C5FD;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
-      padding: 10px 14px;
+      padding: 11px 16px;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
       white-space: nowrap;
     }
 
@@ -983,12 +1257,12 @@
       gap: 6px;
       background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
-      padding: 11px 16px;
+      padding: 12px 18px;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.32);
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.34);
       white-space: nowrap;
     }
 
@@ -997,7 +1271,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -1008,59 +1282,59 @@
 
     .modal-box {
       background: #FFFFFF;
-      max-width: 460px;
+      max-width: 500px;
       width: 100%;
-      border-radius: 16px;
-      padding: 22px 20px;
+      border-radius: 18px;
+      padding: 26px 24px;
       position: relative;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
     }
 
     .modal-close {
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: none;
       background: var(--slate-100);
       color: var(--slate-700);
-      font-size: 18px;
+      font-size: 20px;
       cursor: pointer;
     }
 
     .modal-tag {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--orange-600);
       margin-bottom: 6px;
     }
 
     .modal-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--slate-900);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding-right: 28px;
     }
 
     .modal-content {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--slate-700);
       line-height: 1.65;
     }
 
     .toast {
       position: fixed;
-      bottom: 74px;
+      bottom: 82px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--slate-900);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
@@ -1070,43 +1344,86 @@
 
     .toast.show { opacity: 1; }
 
-    /* ================= RESPONSIVE TABLET & LAPTOP ================= */
+    /* ================= RESPONSIVE TABLET & LAPTOP (FULL WIDTH) ================= */
     @media (min-width: 768px) {
       .hero {
-        padding: 72px 0 60px;
+        padding: 88px 0 74px;
       }
 
       .section {
-        padding: 60px 0;
+        padding: 78px 0;
+      }
+
+      .quick-proof-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .pain-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
+      }
+
+      .showcase-card {
+        grid-template-columns: 1fr 1.05fr;
+        padding: 36px 34px;
+        gap: 36px;
       }
 
       .tools-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .vs-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .mentor-wrap {
+        grid-template-columns: 240px 1fr;
+        padding: 38px 36px;
+        gap: 36px;
+      }
+
+      .bundle-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
       .pricing-grid {
         grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
       }
 
       .cta-grid {
         grid-template-columns: 1fr 1.15fr;
-        gap: 22px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pain-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .role-grid {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
     @media (max-width: 480px) {
-      .tools-grid {
-        grid-template-columns: 1fr;
+      .hero h1 {
+        font-size: clamp(24px, 6.6vw, 30px);
+      }
+
+      .wistia-overlay-text {
+        font-size: 13.5px;
       }
 
       .floating-cta {
@@ -1120,15 +1437,15 @@
       .float-price {
         flex: 1;
         justify-content: center;
-        font-size: 12.5px;
-        padding: 10px 12px;
+        font-size: 13px;
+        padding: 11px 12px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. HERO SECTION (CẤU TRÚC ĐƠN GIẢN, SẠCH ĐÚNG TRANG MẪU) -->
+  <!-- 1. HERO SECTION -->
   <section class="hero">
     <div class="container">
       <h1>
@@ -1143,20 +1460,20 @@
 
       <div class="hero-actions">
         <a class="btn-pill-orange" href="#pricing">→ Bảng Giá 3 Gói (Từ 490K)</a>
-        <a class="btn-pill-outline" href="#video-intro">▶ Xem Video Giới Thiệu 2 Phút</a>
+        <a class="btn-pill-outline" href="#video-intro">▶ Xem Video 5 Phút Ngay</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. VIDEO GIỚI THIỆU -->
+  <!-- 2. VIDEO GIỚI THIỆU WISTIA + 4 ĐIỂM NỔI BẬT NGAY DƯỚI VIDEO -->
   <section class="section" id="video-intro">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title">Nghe thử cách mình <span>nói chuyện với khách Tây</span> cho dễ hiểu</h2>
-        <p class="sec-sub">Không cần giọng chuẩn Mỹ hay từ vựng hoa mỹ — chỉ cần nói gọn đúng luồng kỹ thuật để khách gật đầu ngay trong cuộc họp.</p>
+        <h2 class="sec-title">Nghe thử cách mình <span>giải thích Tech cho khách Tây</span> cực gọn</h2>
+        <p class="sec-sub">Không cần giọng chuẩn Mỹ hay từ vựng hoa mỹ — chỉ cần nói đúng luồng kỹ thuật để khách gật đầu ngay trong cuộc họp.</p>
       </div>
 
-      <div style="position: relative; max-width: 760px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);">
+      <div class="video-shell">
         <script src="https://fast.wistia.com/player.js" async></script>
         <script src="https://fast.wistia.com/embed/ku2zdckyzc.js" async type="module"></script>
         <style>
@@ -1166,149 +1483,296 @@
             filter: blur(5px);
             padding-top: 56.25%;
           }
-          .wistia-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            cursor: pointer;
-            transition: opacity 0.25s ease;
-          }
-          .wistia-overlay:hover .wistia-play-circle {
-            transform: scale(1.08);
-          }
-          .wistia-play-circle {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            background: linear-gradient(90deg, #F97316, #EA580C);
-            color: #FFFFFF;
-            font-size: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-left: 5px;
-            box-shadow: 0 0 0 10px rgba(249, 115, 22, 0.28);
-            transition: transform 0.15s ease;
-          }
-          .wistia-overlay-text {
-            color: #FFFFFF;
-            font-size: 17px;
-            font-weight: 800;
-            letter-spacing: 0.2px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-          }
         </style>
         <wistia-player id="wistiaDemoPlayer" media-id="ku2zdckyzc" aspect="1.7777777777777777"></wistia-player>
         <div class="wistia-overlay" id="wistiaOverlay" onclick="startWistiaDemo()">
           <div class="wistia-play-circle">▶</div>
-          <div class="wistia-overlay-text">Bấm xem 5 phút: Cách nói để khách hàng hiểu ngay</div>
+          <div class="wistia-overlay-text">Xem 5 phút: Nắm trọn công thức nói Tech</div>
         </div>
+      </div>
+
+      <div class="quick-proof-grid">
+        <div class="proof-item">
+          <div class="proof-icon">✓</div>
+          <div>
+            <div class="proof-title">Lấy chính Jira ticket &amp; task ở công ty làm bài thực hành</div>
+            <div class="proof-desc">Không học hội thoại du lịch, thời tiết. Học tối nay, sáng mai vô họp Daily hoặc Sprint Review xài liền.</div>
+          </div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-icon">✓</div>
+          <div>
+            <div class="proof-title">Chấm sửa 1-1 qua Voice/Video từng lỗi phát âm IT</div>
+            <div class="proof-desc">Chỉ đích danh từ nào bạn đọc lệch khiến khách phải hỏi lại "Sorry, can you repeat that?" và đọc mẫu cho bạn nhại theo.</div>
+          </div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-icon">✓</div>
+          <div>
+            <div class="proof-title">Lớp siêu nhỏ 6–8 người — 100% đều được bật mic</div>
+            <div class="proof-desc">Không có chuyện ngồi nghe giáo viên giảng chay. Vô lớp là đóng vai PM/khách hàng hỏi xoáy và sửa diễn đạt tại chỗ.</div>
+          </div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-icon">✓</div>
+          <div>
+            <div class="proof-title">Tối ưu cho dân IT hay OT — chỉ 15 phút phản xạ/ngày</div>
+            <div class="proof-desc">Có sẵn bộ Prompt AI đóng vai khách hàng khó tính tách riêng cho Dev, QA, BA để tự luyện mọi lúc rảnh.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-cta">
+        <a class="btn-pill-orange" href="#pricing">→ Xem Chi Tiết 3 Gói Học (Từ 490K)</a>
       </div>
     </div>
   </section>
 
-  <!-- 3. NỖI ĐAU ĐỜI THƯỜNG DÂN IT -->
+  <!-- 3. 6 NỖI ĐAU ĐỜI THƯỜNG DÂN IT (LƯỚI 3x2 FULL WIDTH) -->
   <section class="section section-gray">
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title">Code chạy mượt, bắt bug cực khét — nhưng cứ <span>bật mic họp là đứng hình?</span></h2>
-        <p class="sec-sub">Nói thật đi, 10 ông Dev / QA / BA làm dự án nước ngoài thì hết 9 ông từng dính ít nhất 2 cảnh này:</p>
+        <p class="sec-sub">10 ông Dev, QA, BA làm dự án nước ngoài thì hết 9 ông ngày nào cũng va phải mấy cảnh này:</p>
       </div>
 
       <div class="pain-grid">
         <div class="pain-card">
-          <div class="pain-title">1. Nghĩ trong đầu rõ 100%, mà mở miệng ra toàn "uhm... because... system error"</div>
-          <div class="pain-desc">Đọc tài liệu, đọc log, chat Slack/Teams hàng ngày ổn áp. Nhưng tới lúc bật mic giải thích con bug nằm ở API nào, lệch data staging với prod ra sao thì lại dịch từng chữ từ tiếng Việt, nói vòng vo cuối cùng phải nhờ BA hoặc PM nói hộ.</div>
+          <div class="pain-num">CẢNH #01</div>
+          <div class="pain-title">Nghĩ trong đầu rõ 100%, mở miệng ra toàn "uhm... because... system error"</div>
+          <div class="pain-desc">Đọc docs, đọc log, chat Slack/Teams hàng ngày ngon ơ. Nhưng tới lúc bật mic giải thích con bug nằm ở API thanh toán hay lệch data staging với prod thì lại dịch từng chữ từ tiếng Việt, nói vòng vo cuối cùng phải nhờ BA/PM nói hộ.</div>
         </div>
 
         <div class="pain-card">
-          <div class="pain-title">2. Họp Daily chỉ cầu trời đọc xong mấy dòng note rồi khách đừng hỏi vặn</div>
-          <div class="pain-desc">Đọc báo cáo chuẩn bị sẵn thì trôi lắm. Nhưng hễ khách hỏi xoáy một câu kiểu "Why did this ticket take 2 days?" hay "Sorry, can you repeat that?" là mất bình tĩnh, bí từ, im re mất 5 giây.</div>
+          <div class="pain-num">CẢNH #02</div>
+          <div class="pain-title">Ám ảnh câu "Sorry, can you repeat that?" từ khách hàng</div>
+          <div class="pain-desc">Bạn nói đúng từ chuyên ngành nhưng phát âm sai trọng âm hoặc rớt âm cuối (cache, archive, queue, schema...). Khách nghe không ra hỏi lại 2 lần là tụt mood, mất bình tĩnh và quên sạch ý định nói.</div>
         </div>
 
         <div class="pain-card">
-          <div class="pain-title">3. Làm hộc bơ OT cả tuần, nhưng đứa nói khéo lại được lên Senior trước</div>
-          <div class="pain-desc">Tới kỳ performance review, mình gánh gần hết sprint nhưng ít lên tiếng nên sếp với khách không nhớ mặt. Còn mấy bạn kỹ thuật tầm trung nhưng demo mạch lạc, bảo vệ được estimate lại được tăng lương trước.</div>
+          <div class="pain-num">CẢNH #03</div>
+          <div class="pain-title">Họp Daily chỉ cầu trời đọc xong note rồi đừng ai hỏi vặn</div>
+          <div class="pain-desc">Đọc kịch bản "Yesterday I fixed bug X, today I will do task Y" thì trôi lắm. Nhưng hễ PM hỏi xoáy "Why did this ticket take 2 days?" hay "What's the root cause?" là tim đập chân run, im re mất 5 giây.</div>
         </div>
 
         <div class="pain-card">
-          <div class="pain-title">4. Học trung tâm, cày IELTS mãi rồi bỏ vì chán và không dùng được</div>
-          <div class="pain-desc">Giáo viên ngoài ngành không hiểu API, Bug, Test flow; giáo trình toàn du lịch, thời tiết. Đi làm hay phải OT, tốn cả chục triệu cho khóa 1–2 năm nhưng ngày mai vô Sprint Review vẫn tắc tịt.</div>
+          <div class="pain-num">CẢNH #04</div>
+          <div class="pain-title">Làm hộc bơ OT gánh sprint, nhưng đứa nói khéo lại lên Senior trước</div>
+          <div class="pain-desc">Tới kỳ performance review, mình fix toàn bug nặng nhưng ít phát biểu nên sếp với khách không nhớ mặt. Còn mấy bạn code/test tầm trung nhưng demo mạch lạc, bảo vệ được estimate lại được tăng lương trước.</div>
         </div>
-      </div>
 
-      <div class="truth-note">
-        <strong>Sự thật đơn giản:</strong> Bạn không hề dở tiếng Anh. Cái bạn thiếu chỉ là <strong>một cái khung (framework) để chuyển luồng kỹ thuật trong đầu thành 3 câu tiếng Anh ngắn gọn</strong> ngay lúc bật mic.
+        <div class="pain-card">
+          <div class="pain-num">CẢNH #05</div>
+          <div class="pain-title">Học IELTS, trung tâm giao tiếp mãi rồi bỏ vì chán &amp; không xài được</div>
+          <div class="pain-desc">Giáo viên ngoài ngành không hiểu API, luồng Test, hay deploy là gì. Đi làm đã mệt, hay phải OT mà tối về còn cày ngữ pháp dài dòng với chủ đề du lịch nên bỏ ngang sau 1 tháng.</div>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-num">CẢNH #06</div>
+          <div class="pain-title">Muốn nhảy job Global lương $2000–$3000 nhưng cứ tới vòng Technical Interview là tạch</div>
+          <div class="pain-desc">Chuyên môn đủ sức gánh dự án lớn, làm bài test kỹ thuật điểm cao, nhưng vô vòng phỏng vấn trực tiếp không trình bày được kiến trúc hệ thống hay lý do chọn giải pháp của mình bằng tiếng Anh.</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. 4 ĐỒ NGHỀ THỰC CHIẾN -->
+  <!-- 4. SỰ THẬT GỐC RỄ (CALLOUT BOX) -->
+  <section class="section">
+    <div class="container-md">
+      <div class="sec-head">
+        <h2 class="sec-title">Sự thật phũ phàng: <span>Bạn không hề dở tiếng Anh!</span></h2>
+        <p class="sec-sub">Vấn đề không nằm ở vốn từ vựng hay bằng IELTS của bạn, mà nằm ở 3 nút thắt này:</p>
+      </div>
+
+      <div class="truth-box">
+        <ul class="truth-list">
+          <li><strong>Bạn đang cố dịch từng từ tiếng Việt trong đầu</strong> thay vì dùng một bộ khung câu chuẩn dân Tech (Context → Root Cause → Action &amp; ETA).</li>
+          <li><strong>Bạn thiếu môi trường thực chiến có áp lực thật:</strong> Chưa từng được ai đóng vai PM/Khách hàng khó tính hỏi xoáy ngay trên task thật để tập phản xạ đỡ đòn.</li>
+          <li><strong>Bạn chưa được người trong ngành IT sửa phát âm đích danh:</strong> Chỉ cần chỉnh đúng 15–20 từ khóa kỹ thuật hay dùng hằng ngày, độ rõ ràng khi bạn nói đã tăng gấp đôi.</li>
+        </ul>
+      </div>
+
+      <div class="sec-cta">
+        <a class="btn-pill-orange" href="#how-it-works">→ Xem Cách Giải Quyết Triệt Để Trong 4 Bước</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 4 MÀN HÌNH / 4 BƯỚC THỰC CHIẾN (SHOWCASE FULL WIDTH ĐÚNG MẪU) -->
+  <section class="section section-gray" id="how-it-works">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Lộ trình biến suy nghĩ kỹ thuật thành <span>3 câu tiếng Anh khách gật đầu ngay</span></h2>
+        <p class="sec-sub">Tập trung 100% vào 4 khâu thực chiến mà Dev, QA, BA dùng lặp đi lặp lại mỗi ngày đi làm:</p>
+      </div>
+
+      <div class="showcase-stack">
+
+        <!-- BƯỚC 1 -->
+        <div class="showcase-card">
+          <div>
+            <div class="showcase-step">BƯỚC 1 • KHUNG NÓI TECH-TO-CLIENT</div>
+            <h3 class="showcase-title">Thoát cảnh dịch từng chữ bằng công thức 3 bước giải thích Bug, API &amp; luồng Test</h3>
+            <p class="showcase-desc">Thay vì nói vòng vo nửa trang A4 khiến khách rối não, bạn chỉ cần điền thông tin kỹ thuật vào đúng 3 mảnh ghép: <strong>Tác động (Impact) → Nguyên nhân gọn (Root Cause) → Hướng xử lý &amp; ETA</strong>.</p>
+            <ul class="check-list">
+              <li>Áp dụng ngay cho Daily Standup, báo cáo Bug và giải thích luồng Test.</li>
+              <li>Dùng từ vựng IT cơ bản bạn đã biết sẵn, không cần ngữ pháp phức tạp.</li>
+            </ul>
+          </div>
+          <div class="mockup-panel">
+            <div class="mockup-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span>Ví dụ thực tế: Báo lỗi API Thanh Toán</span></div>
+            <p style="margin-bottom: 14px;">
+              <span class="mockup-tag tag-bad">NÓI LAN MAN</span><br />
+              "Uhm... yesterday I see the payment have error because staging database is different, I check log and try to fix API timeout..."
+            </p>
+            <p>
+              <span class="mockup-tag tag-good">CÔNG THỨC 3 BƯỚC</span><br />
+              <strong>1. Impact:</strong> "Checkout is currently failing on staging."<br />
+              <strong>2. Root cause:</strong> "The payment API is timing out due to a schema mismatch."<br />
+              <strong>3. Action &amp; ETA:</strong> "I'm syncing the config now and will re-test with QA by 3 PM."
+            </p>
+          </div>
+        </div>
+
+        <!-- BƯỚC 2 -->
+        <div class="showcase-card">
+          <div>
+            <div class="showcase-step">BƯỚC 2 • ĐÓNG VAI PHÒNG HỌP THẬT</div>
+            <h3 class="showcase-title">Tập đỡ câu hỏi xoáy, báo delay &amp; bảo vệ estimate không bị "quê"</h3>
+            <p class="showcase-desc">Trong buổi Zoom Live nhóm nhỏ (6–8 người), giảng viên sẽ đóng vai PM/Khách hàng nước ngoài khó tính, nghe bạn trình bày task thật và cố tình hỏi vặn ngay tại chỗ.</p>
+            <ul class="check-list">
+              <li>Nắm bộ câu "câu giờ 3 giây" chuyên nghiệp khi nghe không kịp hoặc cần check log.</li>
+              <li>Biết cách từ chối scope creep và xin thêm thời gian estimate khéo léo, không mất lòng khách.</li>
+            </ul>
+          </div>
+          <div class="mockup-panel">
+            <div class="mockup-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span>Tình huống: Khách hỏi xoáy tiến độ Ticket</span></div>
+            <p style="margin-bottom: 12px;">
+              <span class="mockup-tag tag-orange">KHÁCH HỎI</span> "Why did this ticket take 2 extra days?"
+            </p>
+            <p>
+              <span class="mockup-tag tag-good">CÁCH ĐỠ CHUẨN SENIOR</span><br />
+              "Good question. When we integrated the new endpoint, we found an edge case affecting legacy users. Fixing it upfront took an extra day, but it prevents production crashes later."
+            </p>
+          </div>
+        </div>
+
+        <!-- BƯỚC 3 -->
+        <div class="showcase-card">
+          <div>
+            <div class="showcase-step">BƯỚC 3 • CHẤM SỬA 1-1 TRÊN TASK THẬT</div>
+            <h3 class="showcase-title">Gửi ghi âm từ chính Jira ticket bạn đang làm → Nhận Voice sửa 1-1 từng từ</h3>
+            <p class="showcase-desc">Bài tập của bạn chính là công việc bạn sắp phải báo cáo với sếp và khách hàng ngày mai. Bạn thu âm 2–3 phút gửi riêng, mình sẽ trả lại Voice/Video 5 phút sửa đích danh.</p>
+            <ul class="check-list">
+              <li>Chỉ rõ 3 lỗi phát âm chí mạng của riêng bạn (âm cuối, trọng âm thuật ngữ IT).</li>
+              <li>Viết lại câu gọn hơn, tự nhiên hơn như dân Tech bản xứ để bạn đem vô họp dùng luôn.</li>
+            </ul>
+          </div>
+          <div class="mockup-panel">
+            <div class="mockup-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span>Feedback 1-1 qua Voice/Video (5 phút)</span></div>
+            <p style="margin-bottom: 10px;">
+              <span class="mockup-tag tag-orange">SỬA PHÁT ÂM</span><br />
+              • <strong>cache</strong>: đọc là /kæʃ/ (không đọc "cát-chê")<br />
+              • <strong>queue</strong>: đọc là /kjuː/ (không đọc "que-u")<br />
+              • <strong>archive</strong>: đọc là /ˈɑːr.kaɪv/ (không đọc "a-chai")
+            </p>
+            <p>
+              <span class="mockup-tag tag-good">SỬA DIỄN ĐẠT</span><br />
+              Đổi <em>"I want to ask about this requirement"</em> → <strong>"Quick clarification on this edge case..."</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- BƯỚC 4 -->
+        <div class="showcase-card">
+          <div>
+            <div class="showcase-step">BƯỚC 4 • HỆ THỐNG PHẢN XẠ AI 15 PHÚT/NGÀY</div>
+            <h3 class="showcase-title">Phá bỏ rào cản "nghĩ được không nói được" ngay cả tuần bạn phải OT</h3>
+            <p class="showcase-desc">Không cần cày 2 tiếng mỗi tối. Bộ Prompt AI đóng vai PM/Khách hàng tách riêng theo Role Dev, QA, BA giúp bạn tập bật miệng 15 phút mỗi ngày ngay trên điện thoại hoặc laptop.</p>
+            <ul class="check-list">
+              <li>Ép miệng quen khẩu hình và phản xạ trả lời không cần dịch trong đầu.</li>
+              <li>Sở hữu bộ Template Present &amp; Demo chuẩn Global dùng xuyên suốt sự nghiệp.</li>
+            </ul>
+          </div>
+          <div class="mockup-panel">
+            <div class="mockup-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span>AI Roleplay • 15 phút mỗi ngày</span></div>
+            <p style="margin-bottom: 10px;">
+              <span class="mockup-tag tag-orange">ROLE: BACKEND / QA / BA</span><br />
+              AI đóng vai Tech Lead/PM hỏi dồn 5 câu về ticket bạn vừa nhập vào, chấm độ rõ ý và gợi ý cách trả lời ngắn gọn hơn ngay lập tức.
+            </p>
+            <p>
+              <span class="mockup-tag tag-good">KẾT QUẢ SAU 6 TUẦN</span><br />
+              Tự tin mở mic Daily, dẫn dắt Demo, bảo vệ estimate và sẵn sàng phỏng vấn job Global.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sec-cta">
+        <a class="btn-pill-orange" href="#pricing">→ Chọn Gói Học Phù Hợp Với Bạn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 4 CÔNG CỤ THỰC CHIẾN TẶNG KÈM (LƯỚI 4 CỘT) -->
   <section class="section">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title">Trọn bộ <span>4 công cụ thực chiến</span> dùng ngay sáng thứ 2</h2>
-        <p class="sec-sub">Viết sẵn theo đúng ngữ cảnh Dev, QA, BA — bấm vào từng thẻ để xem trước chi tiết.</p>
+        <h2 class="sec-title">Trọn bộ <span>4 công cụ thực chiến</span> cầm về dùng quanh năm</h2>
+        <p class="sec-sub">Đóng gói gọn gàng cho dân phần mềm — mở sẵn bên cạnh màn hình lúc họp là cứu nguy ngay. Bấm từng thẻ để xem trước:</p>
       </div>
 
       <div class="tools-grid">
         <div class="tool-card" onclick="openResource(0)">
           <div class="tool-num">CÔNG CỤ #01</div>
-          <div class="tool-title">Cheat-sheet 30 Câu "Cứu Nguy"</div>
-          <div class="tool-desc">Câu chuyển ý khi Present, câu câu giờ lịch sự khi bí từ hoặc cần check lại log trước khi trả lời.</div>
+          <div class="tool-title">Cheat-sheet 30 Câu "Cứu Nguy" Lúc Họp</div>
+          <div class="tool-desc">Câu chuyển ý khi Present, câu câu giờ lịch sự khi bí từ, nghe không rõ hoặc cần check log rồi báo lại.</div>
           <span class="tool-more">Xem trước →</span>
         </div>
 
         <div class="tool-card" onclick="openResource(1)">
           <div class="tool-num">CÔNG CỤ #02</div>
-          <div class="tool-title">Khung Giải Thích Bug / API / Test</div>
-          <div class="tool-desc">Công thức 3 bước điền-vào-chỗ-trống giúp nói mạch lạc từ nguyên nhân tới hướng xử lý &amp; ETA.</div>
+          <div class="tool-title">Khung Giải Thích Bug / API / Luồng Test</div>
+          <div class="tool-desc">Template điền-vào-chỗ-trống giúp bạn nói mạch lạc từ nguyên nhân tới hướng fix &amp; ETA trong 45 giây.</div>
           <span class="tool-more">Xem trước →</span>
         </div>
 
         <div class="tool-card" onclick="openResource(2)">
           <div class="tool-num">CÔNG CỤ #03</div>
-          <div class="tool-title">Checklist Phát Âm Từ Khóa IT</div>
-          <div class="tool-desc">50+ thuật ngữ dân IT Việt hay đọc sai khiến Tây nghe không ra (cache, archive, queue, schema...).</div>
+          <div class="tool-title">Checklist 50+ Từ Khóa IT Hay Đọc Sai</div>
+          <div class="tool-desc">Danh sách thuật ngữ dân IT Việt hay phát âm lệch khiến khách ngơ ngác (cache, archive, queue, schema...).</div>
           <span class="tool-more">Xem trước →</span>
         </div>
 
         <div class="tool-card" onclick="openResource(3)">
           <div class="tool-num">CÔNG CỤ #04</div>
-          <div class="tool-title">Prompt AI Luyện Phản Xạ 15p/Ngày</div>
-          <div class="tool-desc">Biến AI thành PM/Khách hàng khó tính tách riêng theo Role Dev, QA, BA để tự tập ngay cả khi bận OT.</div>
+          <div class="tool-title">Prompt AI Luyện Phản Xạ Theo Role</div>
+          <div class="tool-desc">Biến ChatGPT/Gemini thành PM/Khách hàng khó tính tách riêng cho Dev, QA, BA để tự tập 15p/ngày.</div>
           <span class="tool-more">Xem trước →</span>
         </div>
       </div>
 
       <div class="sec-cta">
-        <a class="btn-pill-orange" href="#pricing">→ Xem Chi Tiết 3 Gói Học</a>
+        <a class="btn-pill-orange" href="#pricing">→ Sở Hữu Trọn Bộ Ngay Hôm Nay</a>
       </div>
     </div>
   </section>
 
-  <!-- 5. SO SÁNH 2 CỘT ĐỎ / XANH -->
+  <!-- 7. SO SÁNH 2 CỘT ĐỎ / XANH -->
   <section class="section section-gray">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title">Khác gì so với <span>học trung tâm hay tự bơi?</span></h2>
+        <h2 class="sec-title">Khác gì so với <span>học trung tâm đại trà hay tự cày?</span></h2>
       </div>
 
       <div class="vs-grid">
         <div class="vs-box vs-old">
           <div class="vs-head">✕ Học đại trà / Trung tâm truyền thống</div>
           <ul class="vs-list">
-            <li>Giáo viên ngoài ngành không hiểu Bug, API, Jira ticket hay luồng Test.</li>
-            <li>Học chủ đề chung chung (du lịch, thời tiết), vô Sprint Review không xài được.</li>
-            <li>Lớp đông 20–30 người, ngồi nghe là chính, rất ít cơ hội mở mic.</li>
+            <li>Giáo viên ngoài ngành không hiểu Bug, API, Jira ticket hay luồng Test là gì.</li>
+            <li>Toàn chủ đề chung chung (du lịch, thời tiết, đặt phòng), vô Sprint Review không xài được chữ nào.</li>
+            <li>Lớp đông 20–30 người, ngồi nghe là chính, rất ít cơ hội bật mic nói thật.</li>
             <li>Đóng cục tiền lớn 15–30 triệu cho lộ trình 1–2 năm nhưng không giải quyết được buổi họp ngày mai.</li>
           </ul>
         </div>
@@ -1316,58 +1780,148 @@
         <div class="vs-box vs-new">
           <div class="vs-head">✓ Tiếng Anh IT Thực Chiến</div>
           <ul class="vs-list">
-            <li>100% tình huống thật của Dev, QA, BA: Daily hỏi xoáy, Bug/Root Cause, API, Demo, Blocker.</li>
-            <li>Lấy chính ticket/task bạn đang làm ở công ty làm bài tập thực hành — học xong xài luôn hôm sau.</li>
-            <li>Lớp siêu nhỏ 6–8 người (hoặc kèm 1-1), ai cũng được bật mic và chấm sửa phát âm trực tiếp.</li>
-            <li>Chi phí linh hoạt từ 490.000đ, lộ trình gọn 48 giờ đến 6 tuần, không lo OT cản trở.</li>
+            <li>100% tình huống thật của Dev, QA, BA: Daily hỏi xoáy, Bug/Root Cause, API, Demo, Blocker, Estimate.</li>
+            <li>Lấy chính ticket/task bạn đang làm ở công ty làm bài tập — học xong đem vô họp xài luôn hôm sau.</li>
+            <li>Lớp siêu nhỏ 6–8 người (hoặc kèm riêng 1-1), ai cũng phải mở mic và được chấm sửa phát âm trực tiếp.</li>
+            <li>Chi phí linh hoạt từ 490.000đ, lộ trình gọn 48 giờ đến 6 tuần, cực hợp dân IT bận OT.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sec-cta">
+        <a class="btn-pill-orange" href="#pricing">→ Bảng Giá 3 Gói (Từ 490K)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CHƯƠNG TRÌNH NÀY DÀNH CHO AI? (LƯỚI 4 CỘT ĐÚNG MẪU) -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Chương trình này được thiết kế <span>đo ni đóng giày cho ai?</span></h2>
+        <p class="sec-sub">Đặc biệt hiệu quả với anh em làm phần mềm từ 1–5 năm kinh nghiệm đang làm hoặc chuẩn bị vào dự án quốc tế:</p>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="role-badge">DEVELOPER</div>
+          <div class="role-title">Frontend / Backend / Fullstack / Mobile</div>
+          <div class="role-desc">Code chắc tay nhưng hay bí từ khi giải thích API, bug, kiến trúc hệ thống hoặc bảo vệ estimate với PM/khách hàng.</div>
+        </div>
+
+        <div class="role-card">
+          <div class="role-badge">QA / QC / TESTER</div>
+          <div class="role-title">Manual &amp; Automation QA</div>
+          <div class="role-desc">Cần trình bày rõ luồng test, tái hiện bug (steps to reproduce), phân biệt severity/priority và chốt nghiệm thu với khách.</div>
+        </div>
+
+        <div class="role-card">
+          <div class="role-badge">BUSINESS ANALYST</div>
+          <div class="role-title">BA / Product Owner</div>
+          <div class="role-desc">Thường xuyên phải làm cầu nối giữa khách Tây và team Dev Việt, cần hỏi làm rõ requirement sắc bén và dẫn dắt buổi Demo.</div>
+        </div>
+
+        <div class="role-card">
+          <div class="role-badge">SENIOR / GLOBAL</div>
+          <div class="role-title">Anh em muốn lên Senior hoặc nhảy job Global</div>
+          <div class="role-desc">Đã có chuyên môn vững, chỉ cần gỡ nút thắt giao tiếp và thuyết trình kỹ thuật để chốt offer lương 25–40tr+ hoặc remote nước ngoài.</div>
+        </div>
+      </div>
+
+      <div class="sec-cta">
+        <a class="btn-pill-orange" href="#register">→ Gửi 1 Câu Ghi Âm Zalo Để Test Trình Độ Miễn Phí</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. GIẢNG VIÊN (2 CỘT ĐÚNG MẪU) -->
+  <section class="section section-gray">
+    <div class="container-md">
+      <div class="sec-head">
+        <h2 class="sec-title">Ai sẽ là người <span>trực tiếp kèm cặp bạn?</span></h2>
+      </div>
+
+      <div class="mentor-wrap">
+        <div class="mentor-photo-box">
+          <!-- THAY ẢNH CÁ NHÂN TẠI ĐÂY: Thay chữ NL bằng <img src="link-anh.jpg" alt="Ngân Lê" /> -->
+          <div class="avatar">NL</div>
+          <div class="mentor-name">Ngân Lê</div>
+          <div class="mentor-role">Senior Business Analyst • @NgânLê-TiếngAnhIT</div>
+        </div>
+        <div>
+          <ul class="check-list">
+            <li>Làm <strong>Senior Business Analyst</strong> nhiều năm trong ngành phần mềm, ngày nào cũng làm cầu nối giữa team Dev/QA Việt Nam với khách hàng quốc tế nên hiểu tận gốc anh em hay kẹt ở khúc nào nhất.</li>
+            <li>Từng tự cày tiếng Anh từ lúc nghe không ra chữ gì để vượt qua nỗi sợ bật mic, trực tiếp dẫn dắt các buổi Demo lớn và làm việc bằng tiếng Anh mỗi ngày.</li>
+            <li>Phong cách dạy thẳng vào việc, không màu mè lý thuyết — chỉ tập trung vào đúng những gì giúp bạn nói cho khách hiểu, giữ vững phong thái và bảo vệ được công sức mình làm ra.</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. GIẢNG VIÊN -->
+  <!-- 10. ĐÚNG 1 KHUNG FEEDBACK ZALO DUY NHẤT -->
   <section class="section">
-    <div class="container-narrow">
-      <div class="sec-head">
-        <h2 class="sec-title">Ai sẽ là người <span>trực tiếp kèm bạn?</span></h2>
-      </div>
-
-      <div class="mentor-wrap">
-        <div class="mentor-top">
-          <!-- THAY ẢNH CÁ NHÂN TẠI ĐÂY: Thay chữ NL bằng <img src="link-anh.jpg" alt="Ngân Lê" /> -->
-          <div class="avatar">NL</div>
-          <div>
-            <div class="mentor-name">Ngân Lê</div>
-            <div class="mentor-role">Senior Business Analyst • @NgânLê-TiếngAnhIT</div>
-          </div>
-        </div>
-        <ul class="check-list">
-          <li>Làm Senior BA nhiều năm trong ngành phần mềm, ngày nào cũng làm cầu nối giữa team Dev/QA Việt Nam với khách hàng quốc tế nên nắm rõ anh em hay kẹt ở khúc nào nhất.</li>
-          <li>Từng tự cày tiếng Anh từ lúc nghe không ra chữ gì để vượt qua nỗi sợ bật mic và đậu phỏng vấn các dự án Global.</li>
-          <li>Dạy thẳng vào việc, không màu mè lý thuyết — chỉ tập trung vào những gì giúp bạn nói cho khách hiểu và bảo vệ được công sức mình làm ra.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. ĐÚNG 1 KHUNG FEEDBACK DUY NHẤT -->
-  <section class="section section-gray">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title">Chia sẻ thật từ <span>anh em trong ngành</span></h2>
+        <h2 class="sec-title">Phản hồi thực tế từ <span>học viên trong ngành IT</span></h2>
       </div>
 
-      <!-- THAY ẢNH HOẶC NỘI DUNG 1 FEEDBACK TẠI ĐÂY -->
+      <!-- THAY ẢNH CHỤP MÀN HÌNH ZALO FEEDBACK TẠI ĐÂY: Thay nội dung bên trong .fb-box bằng <img src="zalo-feedback.jpg" alt="Feedback học viên" /> -->
       <div class="fb-box">
-        <div class="fb-tag">★ KHUNG GẮN 1 FEEDBACK CỦA BẠN</div>
-        <div class="fb-quote">"Chèn ảnh chụp màn hình tin nhắn hoặc 1 đoạn nhận xét của học viên vào đúng vị trí này."</div>
-        <div class="fb-note">(Đã lược bỏ toàn bộ các mục video feedback theo đúng yêu cầu)</div>
+        <div class="fb-tag">★ KHUNG GẮN 1 ẢNH ZALO FEEDBACK CỦA BẠN</div>
+        <div class="fb-quote">"Chèn 1 ảnh chụp màn hình tin nhắn Zalo của học viên vào đúng vị trí này."</div>
+        <div class="fb-note">(Đã lược bỏ toàn bộ phần tường review/video đánh giá dài theo đúng yêu cầu của bạn)</div>
       </div>
     </div>
   </section>
 
-  <!-- 8. BẢNG GIÁ 3 GÓI & SO SÁNH -->
+  <!-- 11. TRỌN BỘ GIÁ TRỊ NHẬN ĐƯỢC + 3 CAM KẾT TRƯỚC BẢNG GIÁ -->
+  <section class="section section-warm">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">Không đóng tiền mù mờ — <span>Cam kết rõ ràng theo nỗ lực của bạn</span></h2>
+        <p class="sec-sub">Mình không bán khóa học lý thuyết xong bỏ mặc. Mọi gói học đều có cơ chế bảo hành đồng hành rõ ràng:</p>
+      </div>
+
+      <div class="bundle-box">
+        <div class="bundle-grid">
+          <div class="bundle-item">
+            <strong>1. Học trên chính dự án bạn đang làm</strong>
+            <span>Từ Daily Standup, báo lỗi API, giải thích luồng Test cho tới buổi Present/Demo với khách hàng.</span>
+          </div>
+          <div class="bundle-item">
+            <strong>2. Sửa bài cá nhân hóa 1-1 qua Voice/Video</strong>
+            <span>Chỉ đích danh lỗi phát âm thuật ngữ IT và viết lại câu diễn đạt gọn gàng, tự nhiên như Senior.</span>
+          </div>
+          <div class="bundle-item">
+            <strong>3. Voucher trừ thẳng 100% học phí Sprint 48h</strong>
+            <span>Học thử 2 ngày giá 490K — nếu muốn học tiếp Lõi 6 Tuần trong 72h, trừ thẳng toàn bộ 490K vào học phí.</span>
+          </div>
+          <div class="bundle-item">
+            <strong>4. Tặng trọn bộ tài nguyên &amp; Prompt AI theo Role</strong>
+            <span>Cheat-sheet 30 câu cứu nguy, Template Present chuẩn Global và bộ AI luyện phản xạ 15 phút/ngày.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-card">
+          <strong>🛡️ Cam kết cho Sprint 48h</strong>
+          <p>Đi đủ 2 buổi &amp; làm bài tập mà tuần sau vô họp vẫn bí → Tặng miễn phí 2 lần "cấp cứu 1-1" qua Voice (5p/lần) trong 14 ngày trước giờ G.</p>
+        </div>
+        <div class="trust-card">
+          <strong>🛡️ Cam kết cho Lõi 6 Tuần</strong>
+          <p>Tham gia ≥ 80% buổi Live &amp; nộp đủ 6/6 bài thu âm mà vẫn chưa tự tin → Miễn phí học tiếp khóa kế tiếp + gia hạn thêm 4 tuần chấm bài.</p>
+        </div>
+        <div class="trust-card">
+          <strong>🛡️ Bảo hành cho Coaching 1-1</strong>
+          <p>Hoàn thành đủ 12 buổi → Miễn phí bảo hành trực chiến thêm 90 ngày qua Zalo trước các buổi Demo lớn hoặc vòng phỏng vấn quan trọng.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. BẢNG GIÁ 3 GÓI & BẢNG SO SÁNH FULL WIDTH -->
   <section class="section" id="pricing">
     <div class="container">
       <div class="sec-head">
@@ -1444,7 +1998,7 @@
         <table class="compare-table">
           <thead>
             <tr>
-              <th>Tiêu chí</th>
+              <th>Tiêu chí so sánh</th>
               <th>Sprint 48h</th>
               <th class="col-hot">Lõi 6 Tuần</th>
               <th>Coaching 1-1</th>
@@ -1470,6 +2024,12 @@
               <td>Sát sao 100% mọi buổi + 90 ngày bảo hành</td>
             </tr>
             <tr>
+              <td><strong>Tài nguyên &amp; AI</strong></td>
+              <td>Cheat-sheet 30 câu + Prompt AI cơ bản</td>
+              <td class="col-hot">Trọn bộ hệ thống AI theo Role + Template Present + 4 buổi CLB</td>
+              <td>Sở hữu trọn đời toàn bộ tài nguyên + Tối ưu CV &amp; LinkedIn</td>
+            </tr>
+            <tr>
               <td><strong>Học phí ưu đãi</strong></td>
               <td><strong>490.000đ</strong></td>
               <td class="col-hot"><strong>3.900.000đ</strong> (Trừ thẳng 490K nếu lên từ Sprint)</td>
@@ -1481,7 +2041,7 @@
     </div>
   </section>
 
-  <!-- 9. CTA KÉP: ZALO GỬI GHI ÂM SỬA THỬ + FORM ĐĂNG KÝ / MUA LUÔN -->
+  <!-- 13. CTA KÉP: ZALO GỬI GHI ÂM SỬA THỬ + FORM ĐĂNG KÝ / CHUYỂN KHOẢN -->
   <section class="section section-gray" id="register">
     <div class="container">
       <div class="sec-head">
@@ -1577,9 +2137,9 @@
     </div>
   </section>
 
-  <!-- 10. FAQ -->
+  <!-- 14. FAQ -->
   <section class="section">
-    <div class="container-narrow">
+    <div class="container-md">
       <div class="sec-head">
         <h2 class="sec-title">Mấy câu anh em hay hỏi <span>trước khi đăng ký</span></h2>
       </div>
@@ -1590,43 +2150,83 @@
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-body">
-          Theo kịp thoải mái nhé. Chương trình không bắt bạn nói từ vựng cao siêu, mà dạy công thức dùng đúng mấy từ cơ bản bạn đã biết sẵn (bug, fix, API, check, deploy...) ghép vào khung câu để nói rõ ý nhất.
+          Theo kịp thoải mái nhé. Chương trình không bắt bạn nói từ vựng cao siêu hay ngữ pháp phức tạp, mà dạy công thức dùng đúng mấy từ cơ bản bạn đã đọc mỗi ngày (bug, fix, API, check, deploy, staging...) ghép vào khung 3 bước để nói rõ ý nhất.
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-btn" type="button" onclick="toggleFaq(this)">
-          <span>2. Học xong Sprint 48h muốn học tiếp Lõi 6 Tuần có được trừ tiền không?</span>
+          <span>2. Mình làm Dev / QA / BA, mỗi vị trí nói một kiểu — học chung lớp có bị loãng không?</span>
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-body">
-          Có nhé! Nếu bạn đăng ký nâng cấp lên Lõi 6 Tuần trong vòng 72 giờ sau Buổi 2 của Sprint 48h, toàn bộ 490.000đ (hoặc 590.000đ) bạn đã đóng sẽ được trừ thẳng vào học phí Lõi 6 Tuần.
+          Không hề loãng nhé. Trong một team phần mềm, Dev, QA và BA đều dùng chung một tư duy giải thích luồng kỹ thuật (Tác động → Nguyên nhân → Hướng xử lý/ETA) và đều phải vượt qua các buổi họp Daily, Demo, Q&amp;A. Phần thực hành 1-1 và bài thu âm nộp hàng tuần thì bạn lấy 100% từ chính Jira ticket / luồng code / test case thật của riêng vị trí bạn để mình sửa riêng.
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-btn" type="button" onclick="toggleFaq(this)">
-          <span>3. Đi làm hay phải OT đột xuất, lỡ kẹt lịch buổi Live thì sao?</span>
+          <span>3. 48 giờ hay 6 tuần liệu có quá ngắn không? Trước mình học trung tâm cả năm còn chưa ăn thua.</span>
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-body">
-          Lịch học được xếp ngoài giờ hành chính / cuối tuần để hạn chế đụng giờ làm. Nếu lỡ bận OT đột xuất bạn vẫn có video record xem lại đầy đủ và vẫn được chấm sửa 1-1 bài thu âm bình thường.
+          Học trung tâm cả năm không ăn thua vì bạn phải học dàn trải 80% thứ không bao giờ đụng tới khi đi làm (du lịch, thời tiết, ngữ pháp hàn lâm). Khóa này áp dụng nguyên lý 80/20: cắt bỏ toàn bộ phần thừa, chỉ tập trung đúng 20% khung câu và tình huống bạn phải nói lặp đi lặp lại mỗi ngày trong dự án IT — nên chỉ cần 48 giờ là bạn đã thấy khác biệt ngay khi mở mic sáng thứ 2.
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-btn" type="button" onclick="toggleFaq(this)">
-          <span>4. Sao lớp chỉ nhận 6–8 người (và Coaching 1-1 tối đa 2 người/tháng)?</span>
+          <span>4. Giờ có ChatGPT, YouTube miễn phí đầy ra — tự luyện ở nhà khác gì đi học khóa này?</span>
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-body">
-          Vì mình trực tiếp đứng lớp và chấm sửa 1-1 từng bài thu âm của mỗi học viên. Giới hạn sĩ số để ai vô lớp cũng được bật mic thực hành thật chứ không phải ngồi nghe chay.
+          ChatGPT rất giỏi viết lại câu, nhưng nó không thể đóng vai khách Tây khó tính ngắt lời bạn giữa buổi họp, càng không tự chỉ ra được bạn đang phát âm sai trọng âm từ nào khiến người nghe không hiểu. Khóa này cho bạn 3 thứ tự học rất khó có: (1) Áp lực bật mic thật trong phòng họp mô phỏng; (2) Người trong ngành IT nghe và sửa đích danh từng lỗi phát âm/diễn đạt; (3) Kỷ luật nộp bài đều đặn để không bỏ ngang sau 3 ngày.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" onclick="toggleFaq(this)">
+          <span>5. Đi làm hay phải OT đột xuất, lỡ kẹt lịch buổi Live thì sao?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          Lịch học được xếp ngoài giờ hành chính / cuối tuần để hạn chế đụng giờ làm. Nếu lỡ bận OT đột xuất, bạn vẫn có video record xem lại đầy đủ và vẫn được nộp bài thu âm để mình chấm sửa 1-1 bình thường. Ngoài ra, bộ luyện phản xạ AI chỉ tốn 15 phút/ngày nên bạn vẫn duy trì được ngay cả tuần chạy release căng.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" onclick="toggleFaq(this)">
+          <span>6. Sao lớp chỉ nhận 6–8 người (và Coaching 1-1 tối đa 2 người/tháng)?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          Vì mình trực tiếp đứng lớp và chấm sửa 1-1 từng bài thu âm của mỗi học viên chứ không giao cho trợ giảng. Giới hạn sĩ số cứng để ai vô lớp cũng được bật mic thực hành thật và nhận góp ý kỹ nhất, không có chuyện ngồi nghe chay.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" onclick="toggleFaq(this)">
+          <span>7. Sao khóa học không hoàn tiền mà lại cam kết đồng hành thêm? Lỡ học xong vẫn run thì sao?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          Vì học kỹ năng nói không thể chỉ ngồi nghe là giỏi — chính sách không hoàn tiền giúp loại bỏ tâm lý "học thử cho biết rồi bỏ cuộc". Đổi lại, mình chịu trách nhiệm đến cùng cho sự nỗ lực của bạn: nếu bạn tham gia đầy đủ và nộp đủ bài tập mà vẫn chưa tự tin, mình tặng thêm suất cấp cứu 1-1 (với Sprint 48h) hoặc miễn phí học lại khóa kế tiếp + gia hạn 4 tuần chấm bài (với Lõi 6 Tuần) cho tới khi bạn nói trôi chảy mới thôi.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" type="button" onclick="toggleFaq(this)">
+          <span>8. Học xong Sprint 48h muốn học tiếp Lõi 6 Tuần có được trừ tiền không?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-body">
+          Có nhé! Nếu bạn còn lăn tăn, cứ bắt đầu bằng Sprint 48h (490.000đ) để trải nghiệm cách dạy. Nếu thấy hợp và đăng ký nâng cấp lên Lõi 6 Tuần trong vòng 72 giờ sau Buổi 2, toàn bộ 490.000đ bạn đã đóng sẽ được trừ thẳng 100% vào học phí Lõi 6 Tuần.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 11. FOOTER -->
+  <!-- 15. FOOTER -->
   <footer class="footer">
     <div class="footer-brand">Tiếng Anh IT Thực Chiến • Ngân Lê</div>
     <!-- THAY SỐ ZALO CỦA BẠN TẠI ĐÂY -->
@@ -1634,7 +2234,7 @@
     <div class="footer-copy">© 2026 Ngân Lê – Tiếng Anh IT Thực Chiến. All rights reserved.</div>
   </footer>
 
-  <!-- CỤM 2 NÚT NỔI GÓC DƯỚI PHẢI (ĐÚNG MẪU) -->
+  <!-- CỤM 2 NÚT NỔI GÓC DƯỚI PHẢI -->
   <div class="floating-cta">
     <!-- THAY LINK ZALO CỦA BẠN TẠI ĐÂY -->
     <a class="float-zalo" href="https://zalo.me/0900000000" target="_blank" rel="noopener">💬 Chat Zalo</a>
@@ -1664,7 +2264,7 @@
       {
         tag: "CÔNG CỤ #02",
         title: "Khung Giải Thích Bug / API / Luồng Test",
-        content: "Công thức 3 bước (Context → Root Cause → Action/ETA) viết sẵn cho Dev, QA và BA. Chỉ cần điền tên module hoặc lỗi thật ở công ty vào là trình bày mạch lạc trong 45 giây."
+        content: "Công thức 3 bước (Impact → Root Cause → Action/ETA) viết sẵn cho Dev, QA và BA. Chỉ cần điền tên module hoặc lỗi thật ở công ty vào là trình bày mạch lạc trong 45 giây."
       },
       {
         tag: "CÔNG CỤ #03",
