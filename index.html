@@ -1201,6 +1201,20 @@
       cursor: pointer;
     }
 
+    .lead-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--slate-700);
+      font-size: 13.5px;
+      line-height: 1.55;
+      cursor: pointer;
+    }
+    .lead-consent input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--orange-600); }
+    .lead-privacy-note { margin-top: 6px; color: var(--slate-500); font-size: 12.5px; line-height: 1.5; }
+    .form-error { display: none; margin-top: 12px; color: var(--red-700); font-size: 14px; font-weight: 700; }
+    .lead-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+
     .success-msg {
       display: none;
       background: var(--green-50);
@@ -2312,12 +2326,12 @@
 
             <div class="field-group">
               <label class="field-label" for="fullname">Họ và tên của bạn *</label>
-              <input class="form-input" id="fullname" type="text" placeholder="Ví dụ: Nguyễn Minh Tuấn" required />
+              <input class="form-input" id="fullname" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Tuấn" required />
             </div>
 
             <div class="field-group">
               <label class="field-label" for="zalo">Số Zalo để nhận link Zoom &amp; tài liệu *</label>
-              <input class="form-input" id="zalo" type="tel" placeholder="Ví dụ: 09xx xxx xxx" required />
+              <input class="form-input" id="zalo" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="0[0-9]{9}" minlength="10" maxlength="10" title="Nhập số di động Việt Nam gồm 10 chữ số, bắt đầu bằng 0." placeholder="Ví dụ: 0901234567" required />
             </div>
 
             <div class="field-group">
@@ -2330,11 +2344,23 @@
               </select>
             </div>
 
-            <button class="btn-pill-orange" style="width: 100%;" type="submit">Xác Nhận Giữ Suất Học →</button>
+            <div class="field-group">
+              <label class="lead-consent" for="leadConsent">
+                <input id="leadConsent" type="checkbox" required />
+                <span>Tôi đồng ý để Ngân lưu thông tin đăng ký (họ tên, số Zalo, vị trí, gói quan tâm) trong bảng chăm sóc khách hàng và liên hệ tư vấn chương trình qua Zalo/điện thoại.</span>
+              </label>
+              <p class="lead-privacy-note">Thông tin được lưu trong bảng Google Sheets riêng tư và chỉ dùng để tư vấn chương trình.</p>
+            </div>
+            <div class="lead-honeypot" aria-hidden="true">
+              <label for="leadWebsite">Website</label>
+              <input id="leadWebsite" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="form-error" id="leadError" role="alert" aria-live="polite"></div>
+            <button class="btn-pill-orange" id="leadSubmit" style="width: 100%;" type="submit">Xác Nhận Giữ Suất Học →</button>
           </form>
 
           <div class="success-msg" id="successMsg">
-            ✅ Đã ghi nhận thông tin! Bạn chuyển khoản theo thông tin bên dưới (hoặc nhắn Zalo để mình tư vấn thêm) là xong ngay nhé.
+            ✅ Đã gửi yêu cầu đăng ký. Hãy kiểm tra Google Sheet để xác nhận dòng mới; nếu chưa thấy sau ít phút, vui lòng thử lại hoặc nhắn Zalo.
           </div>
 
           <!-- THAY THÔNG TIN NGÂN HÀNG CỦA BẠN TẠI ĐÂY -->
@@ -2618,12 +2644,50 @@
       showToast("Đã chọn gói " + plans[planKey].price + " — điền thông tin bên dưới nhé!");
     }
 
+    const GOOGLE_SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxL3lHO-XaBsL5t2elBqDhYumCkN1QnTQsXDX1CjnrCJWqtt-AXzxc_-YqIHNeu52H7Jg/exec";
+
     document.getElementById("zalo").addEventListener("input", updatePaymentInfo);
 
-    document.getElementById("regForm").addEventListener("submit", function (e) {
+    document.getElementById("regForm").addEventListener("submit", async function (e) {
       e.preventDefault();
-      document.getElementById("successMsg").style.display = "block";
-      showToast("Đã ghi nhận giữ suất! Mời bạn chuyển khoản bên dưới.");
+      const form = e.currentTarget;
+      const button = document.getElementById("leadSubmit");
+      const error = document.getElementById("leadError");
+      const success = document.getElementById("successMsg");
+      const originalLabel = button.textContent;
+      const query = new URLSearchParams(window.location.search);
+      error.style.display = "none";
+      error.textContent = "";
+      button.disabled = true;
+      button.textContent = "Đang gửi thông tin…";
+      try {
+        // Apps Script is a public, append-only endpoint. text/plain avoids a
+        // cross-origin preflight; the opaque response is expected in no-cors mode.
+        await fetch(GOOGLE_SHEETS_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            name: document.getElementById("fullname").value.trim(),
+            phone: document.getElementById("zalo").value.trim(),
+            role: document.getElementById("role").value,
+            plan: document.getElementById("planSelect").value,
+            consent: document.getElementById("leadConsent").checked,
+            website: document.getElementById("leadWebsite").value,
+            utm_source: query.get("utm_source") || "",
+            utm_medium: query.get("utm_medium") || "",
+            utm_campaign: query.get("utm_campaign") || ""
+          })
+        });
+        success.style.display = "block";
+        button.textContent = "Đã gửi thông tin";
+        showToast("Đã gửi yêu cầu đăng ký. Vui lòng kiểm tra Google Sheet.");
+      } catch (_) {
+        error.textContent = "Chưa gửi được thông tin. Vui lòng thử lại sau ít phút hoặc nhắn Zalo để được hỗ trợ.";
+        error.style.display = "block";
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
     });
   </script>
 </body>
