@@ -1705,8 +1705,27 @@
 </script>
 <script defer src="https://ngocthuan.com/wp-content/plugins/tpm-analytics/assets/js/tracker.js?ver=0.3.4" data-endpoint="https://ngocthuan.com/wp-json/tpm-analytics/v1/collect" data-project="prj_tieng_anh_it_vercel" data-token="tpm_tk_tieng_anh_it_2026_9f3c" data-source-type="html"></script>
 <!-- TPM ANALYTICS CAMERA GIÁM SÁT END -->
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '882999314825915');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
+  <!-- Meta Pixel Code (noscript) -->
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=882999314825915&ev=PageView&noscript=1"
+    alt="" /></noscript>
+
 
   <!-- 1. HERO SECTION -->
   <section class="hero">
@@ -2712,6 +2731,11 @@
             utm_campaign: query.get("utm_campaign") || ""
           })
         });
+        // Send Meta's standard Lead event only after the form POST resolves.
+        // Do not pass personal form values to the pixel.
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Lead");
+        }
         button.textContent = "Đã gửi thông tin";
         document.getElementById("successModal").hidden = false;
         document.getElementById("successModalClose").focus();
