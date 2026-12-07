@@ -220,6 +220,73 @@
       margin-top: 34px;
     }
 
+    /* Role-specific demo videos */
+    .role-demo-section { padding-top: 28px; }
+    .role-demo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .role-demo-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      background: #0F172A;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, .10);
+    }
+    .role-demo-title {
+      padding: 12px 14px;
+      background: #FFFFFF;
+      color: var(--slate-900);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .role-demo-player { position: relative; aspect-ratio: 9 / 16; background: #0F172A; }
+    .role-demo-player wistia-player { display: block; width: 100%; height: 100%; }
+    .role-demo-player wistia-player:not(:defined) {
+      position: absolute;
+      inset: 0;
+      background: center / cover no-repeat;
+    }
+    .role-demo-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 18px;
+      border: 0;
+      color: #FFFFFF;
+      background: rgba(15, 23, 42, .34);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+    }
+    .role-demo-overlay[hidden] { display: none; }
+    .role-demo-play {
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      padding-left: 4px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      background: linear-gradient(90deg, var(--orange-500), var(--orange-600));
+      box-shadow: 0 0 0 10px rgba(249, 115, 22, .27);
+      font-size: 25px;
+    }
+    .role-demo-caption { font-size: 15px; font-weight: 800; line-height: 1.4; text-align: center; text-shadow: 0 2px 10px #000; }
+    .role-demo-card.is-loading .role-demo-play { animation: demo-pulse .8s infinite alternate; }
+    .role-demo-card.is-loading .role-demo-caption::after { content: " · Đang mở video"; font-weight: 600; }
+    @keyframes demo-pulse { to { transform: scale(.92); opacity: .75; } }
+
     /* ================= 2. VIDEO WISTIA + 4 ĐIỂM NỔI BẬT NGAY DƯỚI VIDEO ================= */
     .video-shell {
       position: relative;
@@ -958,7 +1025,7 @@
 
     .compare-table {
       width: 100%;
-      min-width: 640px;
+      min-width: 0;
       border-collapse: collapse;
       font-size: 14.5px;
     }
@@ -1519,6 +1586,8 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .role-demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
       .mentor-wrap {
         grid-template-columns: 360px 1fr;
         padding: 36px 34px;
@@ -1568,20 +1637,23 @@
         font-size: 13.5px;
       }
 
-      .floating-cta {
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        justify-content: center;
-      }
-
-      .float-zalo,
-      .float-price {
-        flex: 1;
-        justify-content: center;
-        font-size: 13px;
-        padding: 11px 12px;
-      }
+      .role-demo-section { padding-top: 16px; }
+      .role-demo-grid { gap: 14px; }
+      .role-demo-title { font-size: 14px; }
+      .role-demo-caption { font-size: 14px; }
+      .table-scroll { overflow: visible; border: 0; background: transparent; }
+      .compare-table, .compare-table tbody { display: block; width: 100%; }
+      .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+      .compare-table tr { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--slate-200); border-radius: 12px; background: #FFFFFF; }
+      .compare-table td { padding: 10px 11px; border-bottom: 0; font-size: 13px; }
+      .compare-table td:first-child { grid-column: 1 / -1; padding: 8px 11px; background: var(--slate-50); font-size: 12px; }
+      .compare-table td:nth-child(2), .compare-table td:nth-child(3) { display: flex; flex-direction: column; gap: 6px; }
+      .compare-table td:nth-child(2)::before, .compare-table td:nth-child(3)::before { color: var(--slate-500); font-size: 11px; font-weight: 800; }
+      .compare-table td:nth-child(2)::before { content: "SPRINT 48H"; }
+      .compare-table td:nth-child(3)::before { content: "LÕI 6 TUẦN"; }
+      .compare-table td.col-hot { background: var(--orange-50); }
+      .floating-cta { left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .float-zalo, .float-price { width: 100%; justify-content: center; font-size: 13px; padding: 10px 12px; }
     }
   </style>
 </head>
@@ -2037,6 +2109,54 @@
     </div>
   </section>
 
+  <!-- VIDEO DEMO SỬA LỖI THEO VAI TRÒ — ngay dưới phần giới thiệu Ngân -->
+  <section class="section role-demo-section" id="role-demos" aria-labelledby="role-demo-heading">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" id="role-demo-heading">Xem demo <span>sửa lỗi theo từng vai trò</span></h2>
+        <p class="sec-sub">Chọn video phù hợp với công việc của bạn.</p>
+      </div>
+      <div class="role-demo-grid">
+        <article class="role-demo-card">
+          <div class="role-demo-title">DEV</div>
+          <div class="role-demo-player">
+            <wistia-player id="roleDemoDev" media-id="qkcb1dl2kw" aspect="0.5625"></wistia-player>
+            <button class="role-demo-overlay" type="button" onclick="playRoleDemo('roleDemoDev', this)" aria-label="Xem demo sửa lỗi cho DEV">
+              <span class="role-demo-play" aria-hidden="true">▶</span><span class="role-demo-caption">Xem demo sửa lỗi cho DEV</span>
+            </button>
+          </div>
+        </article>
+        <article class="role-demo-card">
+          <div class="role-demo-title">QA/QC</div>
+          <div class="role-demo-player">
+            <wistia-player id="roleDemoQa" media-id="sluj3470ye" aspect="0.5625"></wistia-player>
+            <button class="role-demo-overlay" type="button" onclick="playRoleDemo('roleDemoQa', this)" aria-label="Xem demo sửa lỗi cho QA/QC">
+              <span class="role-demo-play" aria-hidden="true">▶</span><span class="role-demo-caption">Xem demo sửa lỗi cho QA/QC</span>
+            </button>
+          </div>
+        </article>
+        <article class="role-demo-card">
+          <div class="role-demo-title">BA</div>
+          <div class="role-demo-player">
+            <wistia-player id="roleDemoBa" media-id="n018ly3oou" aspect="0.5625"></wistia-player>
+            <button class="role-demo-overlay" type="button" onclick="playRoleDemo('roleDemoBa', this)" aria-label="Xem demo sửa lỗi cho BA">
+              <span class="role-demo-play" aria-hidden="true">▶</span><span class="role-demo-caption">Xem demo sửa lỗi cho BA</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <script src="https://fast.wistia.com/player.js" async></script>
+  <script src="https://fast.wistia.com/embed/qkcb1dl2kw.js" async type="module"></script>
+  <script src="https://fast.wistia.com/embed/sluj3470ye.js" async type="module"></script>
+  <script src="https://fast.wistia.com/embed/n018ly3oou.js" async type="module"></script>
+  <style>
+    wistia-player[media-id='qkcb1dl2kw']:not(:defined) { background: center / cover no-repeat url('https://fast.wistia.com/embed/medias/qkcb1dl2kw/swatch'); display:block; filter:blur(5px); }
+    wistia-player[media-id='sluj3470ye']:not(:defined) { background: center / cover no-repeat url('https://fast.wistia.com/embed/medias/sluj3470ye/swatch'); display:block; filter:blur(5px); }
+    wistia-player[media-id='n018ly3oou']:not(:defined) { background: center / cover no-repeat url('https://fast.wistia.com/embed/medias/n018ly3oou/swatch'); display:block; filter:blur(5px); }
+  </style>
+
   <!-- 10. BẢNG GIÁ 2 GÓI & BẢNG SO SÁNH (NẰM NGAY DƯỚI GIỚI THIỆU CÁ NHÂN) -->
   <section class="section" id="pricing">
     <div class="container">
@@ -2393,6 +2513,44 @@
       sprint: { price: "490.000đ", prefix: "SPRINT" },
       loi6t:  { price: "3.900.000đ", prefix: "LOI6T" }
     };
+
+    function playRoleDemo(playerId, overlay) {
+      const player = document.getElementById(playerId);
+      const card = overlay.closest(".role-demo-card");
+      if (!player) return;
+      overlay.disabled = true;
+      overlay.classList.add("is-starting");
+      if (card) card.classList.add("is-loading");
+
+      const begin = () => {
+        if (typeof player.play !== "function") return false;
+        try {
+          const result = player.play();
+          if (result && typeof result.catch === "function") result.catch(() => {});
+          return true;
+        } catch (_) { return false; }
+      };
+      const hide = () => {
+        overlay.hidden = true;
+        if (card) card.classList.remove("is-loading");
+      };
+      player.addEventListener("play", hide, { once: true });
+      player.addEventListener("playing", hide, { once: true });
+
+      if (begin()) {
+        const poll = setInterval(() => {
+          if (player.paused === false || player.state === "playing") { hide(); clearInterval(poll); }
+        }, 150);
+        setTimeout(() => { clearInterval(poll); if (!overlay.hidden) { overlay.disabled = false; if (card) card.classList.remove("is-loading"); } }, 8000);
+        return;
+      }
+      // Wistia player module may still be initializing; wait briefly, keeping the tap active.
+      const startedAt = Date.now();
+      const retry = setInterval(() => {
+        if (begin()) { clearInterval(retry); setTimeout(() => { if (!overlay.hidden) { overlay.disabled = false; if (card) card.classList.remove("is-loading"); } }, 8000); }
+        else if (Date.now() - startedAt > 12000) { clearInterval(retry); overlay.disabled = false; if (card) card.classList.remove("is-loading"); }
+      }, 120);
+    }
 
     function startWistiaDemo() {
       const overlay = document.getElementById("wistiaOverlay");
