@@ -2196,7 +2196,7 @@
         <article class="role-demo-card">
           <div class="role-demo-title">DEV</div>
           <div class="role-demo-player">
-            <wistia-player id="roleDemoDev" media-id="qkcb1dl2kw" aspect="0.5625" preload="metadata"></wistia-player>
+            <wistia-player id="roleDemoDev" media-id="qkcb1dl2kw" aspect="0.5625" preload="auto" controls playsinline></wistia-player>
             <button class="role-demo-overlay" type="button" onclick="playRoleDemo('roleDemoDev', this)" aria-label="Xem demo sửa lỗi cho DEV">
               <span class="role-demo-play" aria-hidden="true">▶</span><span class="role-demo-caption">Xem demo sửa lỗi cho DEV</span>
             </button>
@@ -2205,7 +2205,7 @@
         <article class="role-demo-card">
           <div class="role-demo-title">QA/QC</div>
           <div class="role-demo-player">
-            <wistia-player id="roleDemoQa" media-id="sluj3470ye" aspect="0.5625" preload="metadata"></wistia-player>
+            <wistia-player id="roleDemoQa" media-id="sluj3470ye" aspect="0.5625" preload="auto" controls playsinline></wistia-player>
             <button class="role-demo-overlay" type="button" onclick="playRoleDemo('roleDemoQa', this)" aria-label="Xem demo sửa lỗi cho QA/QC">
               <span class="role-demo-play" aria-hidden="true">▶</span><span class="role-demo-caption">Xem demo sửa lỗi cho QA/QC</span>
             </button>
@@ -2214,7 +2214,7 @@
         <article class="role-demo-card">
           <div class="role-demo-title">BA</div>
           <div class="role-demo-player">
-            <wistia-player id="roleDemoBa" media-id="n018ly3oou" aspect="0.5625" preload="metadata"></wistia-player>
+            <wistia-player id="roleDemoBa" media-id="n018ly3oou" aspect="0.5625" preload="auto" controls playsinline></wistia-player>
             <button class="role-demo-overlay" type="button" onclick="playRoleDemo('roleDemoBa', this)" aria-label="Xem demo sửa lỗi cho BA">
               <span class="role-demo-play" aria-hidden="true">▶</span><span class="role-demo-caption">Xem demo sửa lỗi cho BA</span>
             </button>
@@ -2609,71 +2609,150 @@
       loi6t:  { price: "3.900.000đ", prefix: "LOI6T" }
     };
 
-    function playRoleDemo(playerId, overlay) {
-      const player = document.getElementById(playerId);
-      const card = overlay.closest(".role-demo-card");
-      const caption = overlay.querySelector(".role-demo-caption");
-      if (!player || overlay.disabled) return;
+    // Autoplay every Wistia video as it approaches the viewport, pause it when
+    // it leaves, and resume from the same position on return. Browsers may
+    // reject audible autoplay; muted playback is attempted as a fallback.
+    function initRoleDemoAutoplay() {
+      const players = [...document.querySelectorAll("wistia-player")];
+      if (!players.length || !("IntersectionObserver" in window)) return;
+      const active = new Set();
+      let current = null;
 
-      const originalCaption = overlay.getAttribute("aria-label") || (caption && caption.textContent);
-      overlay.disabled = true;
-      if (caption) caption.textContent = originalCaption;
-      overlay.classList.add("is-starting");
-      if (card) card.classList.add("is-loading");
+      const getOverlay = player => player.id === "wistiaDemoPlayer"
+        ? document.getElementById("wistiaOverlay")
+        : player.closest(".role-demo-card")?.querySelector(".role-demo-overlay");
+      const getCard = player => player.closest(".role-demo-card");
+      const getNativeVideo = async player => {
+        const deadline = Date.now() + 20000;
+        let video;
+        while (!video && Date.now() < deadline) {
+          video = player.shadowRoot && player.shadowRoot.querySelector("video");
+          if (!video) await new Promise(resolve => setTimeout(resolve, 150));
+        }
+        return video;
+      };
+      const hideOverlay = overlay => {
+        if (!overlay) return;
+        if (overlay.id === "wistiaOverlay") overlay.style.display = "none";
+        else overlay.hidden = true;
+      };
 
-      let timer;
-      let readyPoll;
-      let playRequested = false;
-      let finished = false;
-      const cleanup = () => {
-        clearTimeout(timer);
-        clearInterval(readyPoll);
-        player.removeEventListener("api-ready", requestPlay);
-        player.removeEventListener("play", onPlaybackStart);
-        player.removeEventListener("playing", onPlaybackStart);
-      };
-      const onPlaybackStart = () => {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        overlay.hidden = true;
-        if (card) card.classList.remove("is-loading");
-      };
-      const showRetry = () => {
-        if (finished) return;
-        cleanup();
-        overlay.disabled = false;
-        overlay.classList.remove("is-starting");
-        if (card) card.classList.remove("is-loading");
-        if (caption) caption.textContent = "Video chưa tải được. Bấm để thử lại";
-      };
-      const requestPlay = () => {
-        if (finished || playRequested || typeof player.play !== "function" || player.readyState < 1) return;
-        playRequested = true;
+      const play = async (player, overlay) => {
+        if (!player || active.has(player)) return;
+        active.add(player);
+        const card = getCard(player);
+        if (card) card.classList.add("is-loading");
+        // Wistia exposes the actual HTMLVideoElement inside its shadow root;
+        // call its native media methods instead of methods that the wrapper
+        // does not expose consistently in every browser.
+        const video = await getNativeVideo(player);
+        // An observer batch can contain multiple visible cards on desktop. Let
+        // only the latest, most visible candidate continue after Wistia loads.
+        if (!video || current !== player) {
+          active.delete(player);
+          if (card) card.classList.remove("is-loading");
+          return;
+        }
+        video.preload = "auto";
+        video.playsInline = true;
+        video.addEventListener("playing", () => {
+          if (card) card.classList.remove("is-loading");
+          hideOverlay(overlay);
+        }, { once: true });
         try {
-          const result = player.play();
-          if (result && typeof result.catch === "function") result.catch(showRetry);
+          video.muted = false;
+          await video.play();
         } catch (_) {
-          showRetry();
+          // Audible autoplay is blocked by many browsers until a user gesture.
+          try {
+            video.muted = true;
+            await video.play();
+          } catch (_) {
+            if (overlay) {
+              overlay.hidden = false;
+              const caption = overlay.querySelector(".role-demo-caption");
+              if (caption) caption.textContent = "Chạm để phát video và bật tiếng";
+            }
+            if (card) card.classList.remove("is-loading");
+          }
+        } finally {
+          active.delete(player);
+          setTimeout(() => {
+            if (video.paused && card) card.classList.remove("is-loading");
+          }, 1200);
         }
       };
 
-      player.addEventListener("api-ready", requestPlay);
-      player.addEventListener("play", onPlaybackStart);
-      player.addEventListener("playing", onPlaybackStart);
-      requestPlay();
-      // Covers the case where the API-ready event fired before the user's tap.
-      readyPoll = setInterval(requestPlay, 150);
-      timer = setTimeout(showRetry, 15000);
+      players.forEach(player => {
+        const overlay = getOverlay(player);
+        if (overlay) overlay.onclick = async () => {
+          const video = await getNativeVideo(player);
+          if (!video) return;
+          try {
+            video.muted = false;
+            await video.play();
+            hideOverlay(overlay);
+          } catch (_) {
+            const caption = overlay.querySelector(".role-demo-caption");
+            if (caption) caption.textContent = "Trình duyệt đang chặn phát tiếng tự động";
+          }
+        };
+      });
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const player = entry.target;
+          const overlay = getOverlay(player);
+          const card = getCard(player);
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+            // Keep only the most visible demo playing to avoid overlapping audio.
+            if (current && current !== player) {
+              const previousVideo = current.shadowRoot && current.shadowRoot.querySelector("video");
+              if (previousVideo) previousVideo.pause();
+            }
+            current = player;
+            play(player, overlay);
+          } else if (current === player) {
+            const video = player.shadowRoot && player.shadowRoot.querySelector("video");
+            if (video) video.pause();
+            current = null;
+          }
+        });
+      }, { rootMargin: "120px 0px", threshold: [0, 0.2, 1] });
+
+      players.forEach(player => {
+        player.setAttribute("preload", "auto");
+        observer.observe(player);
+      });
     }
+
+    function playRoleDemo(playerId, overlay) {
+      const player = document.getElementById(playerId);
+      if (!player) return;
+      const video = player.shadowRoot && player.shadowRoot.querySelector("video");
+      if (!video) return;
+      video.muted = false;
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") attempt.catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+      overlay.hidden = true;
+    }
+
+    document.addEventListener("DOMContentLoaded", initRoleDemoAutoplay, { once: true });
 
     function startWistiaDemo() {
       const overlay = document.getElementById("wistiaOverlay");
       const player = document.getElementById("wistiaDemoPlayer");
-      if (overlay) overlay.style.display = "none";
-      if (player && typeof player.play === "function") {
-        player.play();
-      }
+      if (!player) return;
+      const video = player.shadowRoot && player.shadowRoot.querySelector("video");
+      if (!video) return;
+      video.muted = false;
+      video.play().then(() => { if (overlay) overlay.style.display = "none"; }).catch(() => {
+        video.muted = true;
+        video.play().then(() => { if (overlay) overlay.style.display = "none"; }).catch(() => {});
+      });
     }
 
     function openResource(idx) {
