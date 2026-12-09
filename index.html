@@ -76,24 +76,30 @@
     .hero {
       width: 100%;
       background: linear-gradient(180deg, #FFF3E6 0%, #FFFBF6 58%, #FFFFFF 100%);
-      padding: 64px 0 56px;
+      padding: 22px 0 42px;
       text-align: center;
     }
 
     .hero h1 {
-      font-size: clamp(27px, 5.2vw, 56px);
-      line-height: 1.22;
+      width: 100%;
+      max-width: none;
+      font-size: clamp(30px, 5.6vw, 60px);
+      line-height: 1.14;
       font-weight: 900;
       color: var(--slate-900);
-      letter-spacing: -0.8px;
-      max-width: 1060px;
-      margin: 0 auto 26px;
+      letter-spacing: -1px;
+      margin: 0 auto 14px;
     }
 
     .hero h1 .highlight-line {
       color: var(--orange-600);
-      white-space: nowrap;
+      white-space: normal;
       display: inline-block;
+    }
+
+    .hero .video-shell {
+      max-width: 960px;
+      margin: 0 auto 22px;
     }
 
     .hero-copy {
@@ -1311,19 +1317,23 @@
     /* ================= FLOATING 2-BUTTON PILL ================= */
     .floating-cta {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      left: 50%;
+      right: auto;
+      bottom: 14px;
       z-index: 80;
-      display: flex;
+      width: min(520px, calc(100% - 32px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      transform: translateX(-50%);
       transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
     }
     .floating-cta.is-hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(10px);
+      transform: translate(-50%, 10px);
     }
 
     .float-zalo {
@@ -1355,6 +1365,23 @@
       text-decoration: none;
       box-shadow: 0 10px 22px rgba(234, 88, 12, 0.34);
       white-space: nowrap;
+    }
+
+    .float-zalo .bell-icon {
+      display: inline-block;
+      transform-origin: 50% 8%;
+      animation: bell-ring 2.8s ease-in-out infinite;
+    }
+    @keyframes bell-ring {
+      0%, 78%, 100% { transform: rotate(0); }
+      81% { transform: rotate(14deg); }
+      84% { transform: rotate(-12deg); }
+      87% { transform: rotate(9deg); }
+      90% { transform: rotate(-6deg); }
+      93% { transform: rotate(3deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .float-zalo .bell-icon { animation: none; }
     }
 
     /* Modal & Toast */
@@ -1595,9 +1622,7 @@
 
     /* ================= RESPONSIVE TABLET & LAPTOP (FULL WIDTH) ================= */
     @media (min-width: 768px) {
-      .hero {
-        padding: 88px 0 74px;
-      }
+      .hero { padding: 26px 0 56px; }
 
       .section {
         padding: 78px 0;
@@ -1674,8 +1699,15 @@
 
     @media (max-width: 480px) {
       .hero h1 {
-        font-size: clamp(24px, 6.6vw, 30px);
+        font-size: clamp(28px, 7.5vw, 34px);
+        line-height: 1.1;
+        letter-spacing: -0.7px;
+        margin-bottom: 10px;
       }
+
+      .hero { padding: 14px 0 32px; }
+      .hero .container { padding-left: 12px; padding-right: 12px; }
+      .hero .video-shell { margin-bottom: 16px; border-radius: 14px; }
 
       .wistia-overlay-text {
         font-size: 13.5px;
@@ -1696,8 +1728,8 @@
       .compare-table td:nth-child(2)::before { content: "SPRINT 48H"; }
       .compare-table td:nth-child(3)::before { content: "LÕI 6 TUẦN"; }
       .compare-table td.col-hot { background: var(--orange-50); }
-      .floating-cta { left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: 1fr; gap: 8px; }
-      .float-zalo, .float-price { width: 100%; justify-content: center; font-size: 13px; padding: 10px 12px; }
+      .floating-cta { left: 12px; right: 12px; bottom: 12px; width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; transform: none; }
+      .float-zalo, .float-price { min-width: 0; width: 100%; justify-content: center; font-size: 12px; padding: 11px 8px; white-space: normal; text-align: center; }
     }
   </style>
 <!-- TPM ANALYTICS CAMERA GIÁM SÁT START -->
@@ -1743,6 +1775,24 @@
         Rồi Nhìn Đứa Kém Hơn Mình <span class="highlight-line">Được Tăng Lương</span>
       </h1>
 
+      <div class="video-shell">
+        
+        <script src="https://fast.wistia.com/embed/ku2zdckyzc.js" type="module"></script>
+        <style>
+          wistia-player[media-id='ku2zdckyzc']:not(:defined) {
+            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/ku2zdckyzc/swatch');
+            display: block;
+            filter: blur(5px);
+            padding-top: 56.25%;
+          }
+        </style>
+        <wistia-player id="wistiaDemoPlayer" media-id="ku2zdckyzc" aspect="1.7777777777777777" preload="auto" playsinline></wistia-player>
+        <div class="wistia-overlay" id="wistiaOverlay" onclick="startWistiaDemo()">
+          <div class="wistia-play-circle">▶</div>
+          <div class="wistia-overlay-text">Xem 5 phút: Nắm trọn công thức nói Tech</div>
+        </div>
+      </div>
+
       <div class="hero-copy">
         <p>Chương trình Tiếng Anh IT thực chiến <strong>dành riêng cho Dev, QA, BA (1–5 năm kinh nghiệm)</strong> giúp bạn thoát hẳn cảnh hiểu sâu kỹ thuật nhưng bật mic lên là "đứng hình".</p>
         <p>Chỉ cần nắm đúng công thức giải thích Bug, API, luồng Test và cách Present mạch lạc, bạn sẽ nói là khách Tây hiểu ngay, tự tin bảo vệ estimate và mở đường lên Senior hay chốt job Global.</p>
@@ -1776,24 +1826,6 @@
       <div class="sec-head">
         <h2 class="sec-title">Nghe thử cách mình <span>giải thích Tech cho khách Tây</span> cực gọn</h2>
         <p class="sec-sub">Không cần giọng chuẩn Mỹ hay từ vựng hoa mỹ — chỉ cần nói đúng luồng kỹ thuật để khách gật đầu ngay trong cuộc họp.</p>
-      </div>
-
-      <div class="video-shell">
-        
-        <script src="https://fast.wistia.com/embed/ku2zdckyzc.js" type="module"></script>
-        <style>
-          wistia-player[media-id='ku2zdckyzc']:not(:defined) {
-            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/ku2zdckyzc/swatch');
-            display: block;
-            filter: blur(5px);
-            padding-top: 56.25%;
-          }
-        </style>
-        <wistia-player id="wistiaDemoPlayer" media-id="ku2zdckyzc" aspect="1.7777777777777777" preload="metadata"></wistia-player>
-        <div class="wistia-overlay" id="wistiaOverlay" onclick="startWistiaDemo()">
-          <div class="wistia-play-circle">▶</div>
-          <div class="wistia-overlay-text">Xem 5 phút: Nắm trọn công thức nói Tech</div>
-        </div>
       </div>
 
       <div class="sec-head" style="margin-top: 52px; margin-bottom: 24px;">
@@ -2145,7 +2177,7 @@
       </div>
 
       <div class="sec-cta">
-        <a class="btn-pill-orange" href="https://zalo.me/0938046648" target="_blank" rel="noopener">→ Sửa Lỗi Trực Tiếp với Ngân (Miễn Phí)</a>
+        <a class="btn-pill-orange" href="https://zalo.me/0938046648" target="_blank" rel="noopener">→ Chat Zalo</a>
       </div>
     </div>
   </section>
@@ -2362,7 +2394,7 @@
             <em>"Yesterday I fixed the payment API bug on staging, today I'm checking the logs with QA before deploying."</em>
           </div>
           <!-- THAY LINK ZALO CỦA BẠN TẠI ĐÂY -->
-          <a class="btn-zalo" href="https://zalo.me/0938046648" target="_blank" rel="noopener">💬 Sửa Lỗi Trực Tiếp với Ngân →</a>
+          <a class="btn-zalo" href="https://zalo.me/0938046648" target="_blank" rel="noopener">💬 Chat Zalo →</a>
         </div>
 
         <!-- CỘT 2: FORM ĐĂNG KÝ & CHUYỂN KHOẢN -->
@@ -2554,8 +2586,8 @@
   <!-- CỤM 2 NÚT NỔI GÓC DƯỚI PHẢI -->
   <div class="floating-cta">
     <!-- THAY LINK ZALO CỦA BẠN TẠI ĐÂY -->
-    <a class="float-zalo" href="https://zalo.me/0938046648" target="_blank" rel="noopener">💬 Sửa Lỗi Trực Tiếp với Ngân</a>
-    <a class="float-price" href="#pricing">→ Bảng Giá 2 Gói (Từ 490K)</a>
+    <a class="float-zalo" href="https://zalo.me/0938046648" target="_blank" rel="noopener"><span class="bell-icon" aria-hidden="true">🔔</span> Chat Zalo</a>
+    <a class="float-price" href="#pricing">Xem 2 gói</a>
   </div>
 
   <!-- MODAL XEM TRƯỚC 4 CÔNG CỤ -->
@@ -2907,4 +2939,3 @@
   </script>
 </body>
 </html>
-
