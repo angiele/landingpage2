@@ -1350,6 +1350,22 @@
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
       white-space: nowrap;
+      animation: zalo-phone-ring 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes zalo-phone-ring {
+      0%, 84%, 100% { transform: translateX(0) rotate(0); }
+      86% { transform: translateX(-2px) rotate(-1.2deg); }
+      88% { transform: translateX(2px) rotate(1.2deg); }
+      90% { transform: translateX(-2px) rotate(-1deg); }
+      92% { transform: translateX(2px) rotate(1deg); }
+      94% { transform: translateX(-1px) rotate(-.5deg); }
+      96% { transform: translateX(1px) rotate(.5deg); }
+    }
+    @media (min-width: 481px) {
+      .floating-cta { width: min(370px, calc(100% - 32px)); gap: 10px; }
+      .float-zalo, .float-price { font-size: 13px; padding: 10px 12px; }
     }
 
     .float-price {
@@ -1367,21 +1383,8 @@
       white-space: nowrap;
     }
 
-    .float-zalo .bell-icon {
-      display: inline-block;
-      transform-origin: 50% 8%;
-      animation: bell-ring 2.8s ease-in-out infinite;
-    }
-    @keyframes bell-ring {
-      0%, 78%, 100% { transform: rotate(0); }
-      81% { transform: rotate(14deg); }
-      84% { transform: rotate(-12deg); }
-      87% { transform: rotate(9deg); }
-      90% { transform: rotate(-6deg); }
-      93% { transform: rotate(3deg); }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .float-zalo .bell-icon { animation: none; }
+      .float-zalo { animation: none; }
     }
 
     /* Modal & Toast */
@@ -2587,7 +2590,7 @@
   <div class="floating-cta">
     <!-- THAY LINK ZALO CỦA BẠN TẠI ĐÂY -->
     <a class="float-zalo" href="https://zalo.me/0938046648" target="_blank" rel="noopener"><span class="bell-icon" aria-hidden="true">🔔</span> Chat Zalo</a>
-    <a class="float-price" href="#pricing">Xem 2 gói</a>
+    <a class="float-price" href="#pricing">Xem giá 2 gói</a>
   </div>
 
   <!-- MODAL XEM TRƯỚC 4 CÔNG CỤ -->
